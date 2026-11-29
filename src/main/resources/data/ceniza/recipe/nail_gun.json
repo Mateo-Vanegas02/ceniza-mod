@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "YYP",
+  "MR ",
+  "Y  "
+ ],
+ "key": {
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  },
+  "P": {
+   "item": "ceniza:iron_pipe"
+  },
+  "M": {
+   "item": "ceniza:simple_mechanism"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "id": "ceniza:nail_gun",
+  "count": 1
+ }
+}

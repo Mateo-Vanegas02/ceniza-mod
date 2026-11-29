@@ -1,0 +1,650 @@
+{
+  "gun.nail_shot": {
+    "subtitle": "subtitles.ceniza.gun.nail_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/nail_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.pipe_shot": {
+    "subtitle": "subtitles.ceniza.gun.pipe_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/pipe_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.small_shot": {
+    "subtitle": "subtitles.ceniza.gun.small_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/small_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.pistol_shot": {
+    "subtitle": "subtitles.ceniza.gun.pistol_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/pistol_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.pistol_heavy_shot": {
+    "subtitle": "subtitles.ceniza.gun.pistol_heavy_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/pistol_heavy_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.magnum_shot": {
+    "subtitle": "subtitles.ceniza.gun.magnum_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/magnum_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.flare_shot": {
+    "subtitle": "subtitles.ceniza.gun.flare_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/flare_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.smg_shot": {
+    "subtitle": "subtitles.ceniza.gun.smg_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/smg_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.shotgun_shot": {
+    "subtitle": "subtitles.ceniza.gun.shotgun_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/shotgun_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.rifle_shot": {
+    "subtitle": "subtitles.ceniza.gun.rifle_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/rifle_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.rifle_light_shot": {
+    "subtitle": "subtitles.ceniza.gun.rifle_light_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/rifle_light_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.rifle_heavy_shot": {
+    "subtitle": "subtitles.ceniza.gun.rifle_heavy_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/rifle_heavy_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.sniper_shot": {
+    "subtitle": "subtitles.ceniza.gun.sniper_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/sniper_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.fifty_shot": {
+    "subtitle": "subtitles.ceniza.gun.fifty_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/fifty_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.minigun_shot": {
+    "subtitle": "subtitles.ceniza.gun.minigun_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/minigun_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.crossbow_shot": {
+    "subtitle": "subtitles.ceniza.gun.crossbow_shot",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/shoot1"
+      },
+      {
+        "name": "minecraft:item/crossbow/shoot2"
+      },
+      {
+        "name": "minecraft:item/crossbow/shoot3"
+      }
+    ]
+  },
+  "gun.bow_shot": {
+    "subtitle": "subtitles.ceniza.gun.bow_shot",
+    "sounds": [
+      {
+        "name": "minecraft:random/bow"
+      }
+    ]
+  },
+  "gun.launcher_shot": {
+    "subtitle": "subtitles.ceniza.gun.launcher_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/launcher_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.rocket_shot": {
+    "subtitle": "subtitles.ceniza.gun.rocket_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/rocket_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.flame_shot": {
+    "subtitle": "subtitles.ceniza.gun.flame_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/flame_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.harpoon_shot": {
+    "subtitle": "subtitles.ceniza.gun.harpoon_shot",
+    "sounds": [
+      {
+        "name": "ceniza:gun/harpoon_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.suppressed_light": {
+    "subtitle": "subtitles.ceniza.gun.suppressed_light",
+    "sounds": [
+      {
+        "name": "ceniza:gun/suppressed_light",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.suppressed_heavy": {
+    "subtitle": "subtitles.ceniza.gun.suppressed_heavy",
+    "sounds": [
+      {
+        "name": "ceniza:gun/suppressed_heavy",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.mag_out": {
+    "subtitle": "subtitles.ceniza.gun.mag_out",
+    "sounds": [
+      {
+        "name": "ceniza:gun/mag_out",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.mag_in": {
+    "subtitle": "subtitles.ceniza.gun.mag_in",
+    "sounds": [
+      {
+        "name": "ceniza:gun/mag_in",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.shell_insert": {
+    "subtitle": "subtitles.ceniza.gun.shell_insert",
+    "sounds": [
+      {
+        "name": "ceniza:gun/shell_insert",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.shotgun_pump": {
+    "subtitle": "subtitles.ceniza.gun.shotgun_pump",
+    "sounds": [
+      {
+        "name": "ceniza:gun/shotgun_pump",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.bolt_cycle": {
+    "subtitle": "subtitles.ceniza.gun.bolt_cycle",
+    "sounds": [
+      {
+        "name": "ceniza:gun/bolt_cycle",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.lever_cycle": {
+    "subtitle": "subtitles.ceniza.gun.lever_cycle",
+    "sounds": [
+      {
+        "name": "ceniza:gun/lever_cycle",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.break_open": {
+    "subtitle": "subtitles.ceniza.gun.break_open",
+    "sounds": [
+      {
+        "name": "ceniza:gun/break_open",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.break_close": {
+    "subtitle": "subtitles.ceniza.gun.break_close",
+    "sounds": [
+      {
+        "name": "ceniza:gun/break_close",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.cylinder_open": {
+    "subtitle": "subtitles.ceniza.gun.cylinder_open",
+    "sounds": [
+      {
+        "name": "ceniza:gun/cylinder_open",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.cylinder_close": {
+    "subtitle": "subtitles.ceniza.gun.cylinder_close",
+    "sounds": [
+      {
+        "name": "ceniza:gun/cylinder_close",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.minigun_spin": {
+    "subtitle": "subtitles.ceniza.gun.minigun_spin",
+    "sounds": [
+      {
+        "name": "ceniza:gun/minigun_spin",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "gun.dry_fire": {
+    "subtitle": "subtitles.ceniza.gun.dry_fire",
+    "sounds": [
+      {
+        "name": "ceniza:gun/dry_fire",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.fire_mode": {
+    "subtitle": "subtitles.ceniza.gun.fire_mode",
+    "sounds": [
+      {
+        "name": "ceniza:gun/fire_mode",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "gun.attach": {
+    "subtitle": "subtitles.ceniza.gun.attach",
+    "sounds": [
+      {
+        "name": "minecraft:block/smithing_table/smithing_table1"
+      },
+      {
+        "name": "minecraft:block/smithing_table/smithing_table2"
+      }
+    ]
+  },
+  "gun.explosion": {
+    "subtitle": "subtitles.ceniza.gun.explosion",
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1"
+      },
+      {
+        "name": "minecraft:random/explode2"
+      },
+      {
+        "name": "minecraft:random/explode3"
+      },
+      {
+        "name": "minecraft:random/explode4"
+      }
+    ]
+  },
+  "gun.bow_draw": {
+    "subtitle": "subtitles.ceniza.gun.bow_draw",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/loading_middle1"
+      },
+      {
+        "name": "minecraft:item/crossbow/loading_middle2"
+      }
+    ]
+  },
+  "gun.crossbow_load_start": {
+    "subtitle": "subtitles.ceniza.gun.crossbow_load_start",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/loading_start"
+      }
+    ]
+  },
+  "gun.crossbow_load_end": {
+    "subtitle": "subtitles.ceniza.gun.crossbow_load_end",
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/loading_end"
+      }
+    ]
+  },
+  "gun.jam": {
+    "subtitle": "subtitles.ceniza.gun.jam",
+    "sounds": [
+      {
+        "name": "minecraft:random/click"
+      }
+    ]
+  },
+  "gun.clean": {
+    "subtitle": "subtitles.ceniza.gun.clean",
+    "sounds": [
+      {
+        "name": "minecraft:item/armor/equip_leather1"
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather2"
+      },
+      {
+        "name": "minecraft:item/armor/equip_leather3"
+      }
+    ]
+  },
+  "entity.walker.ambient": {
+    "subtitle": "subtitles.ceniza.walker.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/walker_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/walker_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.walker.hurt": {
+    "subtitle": "subtitles.ceniza.walker.hurt",
+    "sounds": [
+      "ceniza:entity/walker_hurt"
+    ]
+  },
+  "entity.walker.death": {
+    "subtitle": "subtitles.ceniza.walker.death",
+    "sounds": [
+      "ceniza:entity/walker_death"
+    ]
+  },
+  "entity.runner.ambient": {
+    "subtitle": "subtitles.ceniza.runner.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/runner_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/runner_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.runner.hurt": {
+    "subtitle": "subtitles.ceniza.runner.hurt",
+    "sounds": [
+      "ceniza:entity/runner_hurt"
+    ]
+  },
+  "entity.runner.death": {
+    "subtitle": "subtitles.ceniza.runner.death",
+    "sounds": [
+      "ceniza:entity/runner_death"
+    ]
+  },
+  "entity.brute.ambient": {
+    "subtitle": "subtitles.ceniza.brute.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/brute_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/brute_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.brute.hurt": {
+    "subtitle": "subtitles.ceniza.brute.hurt",
+    "sounds": [
+      "ceniza:entity/brute_hurt"
+    ]
+  },
+  "entity.brute.death": {
+    "subtitle": "subtitles.ceniza.brute.death",
+    "sounds": [
+      "ceniza:entity/brute_death"
+    ]
+  },
+  "entity.bloater.ambient": {
+    "subtitle": "subtitles.ceniza.bloater.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/bloater_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/bloater_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.bloater.hurt": {
+    "subtitle": "subtitles.ceniza.bloater.hurt",
+    "sounds": [
+      "ceniza:entity/bloater_hurt"
+    ]
+  },
+  "entity.bloater.death": {
+    "subtitle": "subtitles.ceniza.bloater.death",
+    "sounds": [
+      "ceniza:entity/bloater_death"
+    ]
+  },
+  "entity.crawler.ambient": {
+    "subtitle": "subtitles.ceniza.crawler.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/crawler_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/crawler_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.crawler.hurt": {
+    "subtitle": "subtitles.ceniza.crawler.hurt",
+    "sounds": [
+      "ceniza:entity/crawler_hurt"
+    ]
+  },
+  "entity.crawler.death": {
+    "subtitle": "subtitles.ceniza.crawler.death",
+    "sounds": [
+      "ceniza:entity/crawler_death"
+    ]
+  },
+  "entity.winged.ambient": {
+    "subtitle": "subtitles.ceniza.winged.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/winged_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/winged_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.winged.hurt": {
+    "subtitle": "subtitles.ceniza.winged.hurt",
+    "sounds": [
+      "ceniza:entity/winged_hurt"
+    ]
+  },
+  "entity.winged.death": {
+    "subtitle": "subtitles.ceniza.winged.death",
+    "sounds": [
+      "ceniza:entity/winged_death"
+    ]
+  },
+  "entity.spitter.ambient": {
+    "subtitle": "subtitles.ceniza.spitter.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/spitter_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/spitter_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.spitter.hurt": {
+    "subtitle": "subtitles.ceniza.spitter.hurt",
+    "sounds": [
+      "ceniza:entity/spitter_hurt"
+    ]
+  },
+  "entity.spitter.death": {
+    "subtitle": "subtitles.ceniza.spitter.death",
+    "sounds": [
+      "ceniza:entity/spitter_death"
+    ]
+  },
+  "entity.screamer.ambient": {
+    "subtitle": "subtitles.ceniza.screamer.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/screamer_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/screamer_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.screamer.hurt": {
+    "subtitle": "subtitles.ceniza.screamer.hurt",
+    "sounds": [
+      "ceniza:entity/screamer_hurt"
+    ]
+  },
+  "entity.screamer.death": {
+    "subtitle": "subtitles.ceniza.screamer.death",
+    "sounds": [
+      "ceniza:entity/screamer_death"
+    ]
+  },
+  "entity.stalker.ambient": {
+    "subtitle": "subtitles.ceniza.stalker.ambient",
+    "sounds": [
+      {
+        "name": "ceniza:entity/stalker_ambient1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "ceniza:entity/stalker_ambient2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.stalker.hurt": {
+    "subtitle": "subtitles.ceniza.stalker.hurt",
+    "sounds": [
+      "ceniza:entity/stalker_hurt"
+    ]
+  },
+  "entity.stalker.death": {
+    "subtitle": "subtitles.ceniza.stalker.death",
+    "sounds": [
+      "ceniza:entity/stalker_death"
+    ]
+  },
+  "entity.spitter.spit": {
+    "subtitle": "subtitles.ceniza.spitter.spit",
+    "sounds": [
+      {
+        "name": "ceniza:entity/spitter_spit",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.screamer.scream": {
+    "subtitle": "subtitles.ceniza.screamer.scream",
+    "sounds": [
+      {
+        "name": "ceniza:entity/screamer_scream",
+        "attenuation_distance": 64
+      }
+    ]
+  }
+}

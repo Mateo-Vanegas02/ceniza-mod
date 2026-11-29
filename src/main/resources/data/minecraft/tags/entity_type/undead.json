@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "ceniza:walker",
+    "ceniza:runner",
+    "ceniza:brute",
+    "ceniza:bloater",
+    "ceniza:crawler",
+    "ceniza:winged",
+    "ceniza:spitter",
+    "ceniza:screamer",
+    "ceniza:stalker"
+  ]
+}

@@ -1,0 +1,54 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+.kotlin/
+
+# Fabric / Minecraft (mundo de pruebas, logs, config local)
+run/
+remappedSrc/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+*.launch
+.settings/
+.classpath
+.project
+bin/
+
+# VS Code
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Java
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Python (herramientas en tools/)
+__pycache__/
+*.pyc
+
+# Archivos locales del proyecto (no se suben)
+_respaldo_template-mod/
+*.zip
+instalar-ceniza.ps1
+*.log
+
+# Secretos
+.env
+.env.*
+*.keystore
+*.jks
+*.pem

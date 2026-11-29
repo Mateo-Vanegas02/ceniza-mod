@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "com.ceniza.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftGunMixin",
+		"AbstractClientPlayerGunMixin",
+		"ItemInHandRendererGunMixin",
+		"GuiGunMixin",
+		"MouseHandlerGunMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " PP",
+  "WMP",
+  "WS "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "P": {
+   "item": "ceniza:iron_pipe"
+  },
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "M": {
+   "item": "ceniza:simple_mechanism"
+  }
+ },
+ "result": {
+  "id": "ceniza:pipe_shotgun",
+  "count": 1
+ }
+}

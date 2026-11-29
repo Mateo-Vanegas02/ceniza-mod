@@ -1,0 +1,402 @@
+<title>Arsenal del mod de zombis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco de armero. Hoja técnica con pestañas fijas arriba; fichas de arma en rejilla; latón como único acento. */
+:root{
+  --bg:#eceef0; --panel:#f8f9fa; --ink:#1d2328; --muted:#5b6670; --line:#c9cfd5;
+  --brass:#a8741a; --brass-soft:#f1e3c6; --steel:#3d4a55;
+  --ok:#2f7a4a; --warn:#b5651d; --bad:#a63a3a;
+  --t-imp:#7a5c3a; --t-civ:#3a6a8a; --t-mil:#4f6236; --t-esp:#7a3a6a;
+  --f-display:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181c; --panel:#1c2227; --ink:#e3e7ea; --muted:#95a0aa; --line:#323b43;
+  --brass:#d9a441; --brass-soft:#3a2f1a; --steel:#9fb0bf;
+  --ok:#5fb37c; --warn:#e0914a; --bad:#e07070;
+  --t-imp:#c49a6c; --t-civ:#7fb2d4; --t-mil:#9dbb74; --t-esp:#cf8ac0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181c; --panel:#1c2227; --ink:#e3e7ea; --muted:#95a0aa; --line:#323b43;
+  --brass:#d9a441; --brass-soft:#3a2f1a; --steel:#9fb0bf;
+  --ok:#5fb37c; --warn:#e0914a; --bad:#e07070;
+  --t-imp:#c49a6c; --t-civ:#7fb2d4; --t-mil:#9dbb74; --t-esp:#cf8ac0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--f-display);font-size:clamp(30px,5vw,46px);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:26px;margin:0 0 .4em;text-wrap:balance}
+h3{font-family:var(--f-display);font-size:18px;margin:0 0 .3em}
+p{max-width:70ch;margin:.4em 0}
+.lede{color:var(--muted);font-size:16px}
+.specline{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:12px}
+.specline b{color:var(--ink);font-weight:500}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--brass)}
+nav.tabs a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+main section{padding-block:26px 48px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:6px 0 16px}
+.filters label{display:flex;flex-direction:column;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);gap:4px}
+select,input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 9px;min-width:150px}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-left:auto}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card:hover{border-color:var(--brass)}
+.card .head{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{font-size:16.5px;margin:0}
+.ref{font-size:12.5px;color:var(--muted)}
+.tier{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.tier.imp{color:var(--t-imp)}.tier.civ{color:var(--t-civ)}.tier.mil{color:var(--t-mil)}.tier.esp{color:var(--t-esp)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--f-mono);font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+.chip.ammo{background:var(--brass-soft);border-color:transparent}
+.bars{display:grid;grid-template-columns:72px 1fr 54px;gap:4px 8px;align-items:center;font-size:12px}
+.bars span:nth-child(3n+1){font-family:var(--f-mono);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.bars span:nth-child(3n){font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--steel)}
+.bar.dmg i{background:var(--brass)}
+.detail{border-top:1px dashed var(--line);padding-top:8px;font-size:13px;display:grid;gap:4px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.detail dt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.detail dd{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg);white-space:nowrap}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{flex:1 1 180px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+.step .k{font-family:var(--f-mono);font-size:11px;color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
+.arrow{align-self:center;color:var(--muted);font-family:var(--f-mono)}
+ul.tight{margin:.3em 0;padding-left:1.1em}
+ul.tight li{margin:.15em 0}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--bg);padding:0 4px;border-radius:3px}
+.phase{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.phase .n{font-family:var(--f-display);font-size:28px;color:var(--brass);line-height:1}
+.phase.now .n::after{content:"siguiente";display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-top:6px}
+.note{border-left:3px solid var(--brass);padding:8px 12px;background:var(--panel);font-size:14px}
+.sources a{color:var(--steel)}
+footer{padding-block:24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+
+<header class="top">
+ <div class="wrap">
+  <div class="eyebrow">Mod de zombis · Fabric 1.21.1 · Java 21 · diseño previo</div>
+  <h1>Arsenal del mod de zombis</h1>
+  <p class="lede">Catálogo completo de armas y municiones, pasado a reglas de Minecraft: cuánto daño hace cada arma contra un zombi, con qué piezas se arma, en qué mesa se fabrica y cómo se va a programar. Es el plano antes de escribir código.</p>
+  <div class="specline">
+   <span>Zombi normal: <b>20 PV (10 corazones)</b></span>
+   <span>Juego: <b>20 ticks por segundo</b></span>
+   <span>Armas: <b id="nW">0</b></span>
+   <span>Municiones: <b id="nA">0</b></span>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+ <div class="wrap">
+  <a href="#armas">Armas</a>
+  <a href="#municion">Munición</a>
+  <a href="#fabricacion">Piezas y mesas</a>
+  <a href="#mecanicas">Mecánicas</a>
+  <a href="#tecnica">Arquitectura técnica</a>
+  <a href="#fases">Fases</a>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<section id="armas">
+ <h2>Catálogo de armas</h2>
+ <p>Cada ficha usa un nombre propio del mod y dice en qué arma real se inspira. Toca una ficha para ver sus piezas, los ticks entre disparos y cuántos tiros necesita para tumbar un zombi.</p>
+ <div class="filters">
+  <label for="fClase">Clase<select id="fClase"></select></label>
+  <label for="fNivel">Nivel<select id="fNivel"></select></label>
+  <label for="fModo">Modo de fuego<select id="fModo"></select></label>
+  <label for="fBuscar">Buscar<input id="fBuscar" type="search" placeholder="9mm, escopeta..."></label>
+  <span class="count" id="count"></span>
+ </div>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section id="municion" hidden>
+ <h2>Municiones</h2>
+ <p>Cada calibre es un objeto propio. El daño es por proyectil; en escopetas se multiplica por los perdigones. Los componentes salen de la prensa de recarga.</p>
+ <div class="tablewrap"><table id="ammoTable"><thead><tr><th>Calibre</th><th>Daño</th><th>Tiros a zombi</th><th>Armas</th><th>Componentes (por lote)</th><th>Lote</th></tr></thead><tbody></tbody></table></div>
+ <h3 style="margin-top:26px">Variantes de munición</h3>
+ <p>Una misma bala puede fabricarse en varias variantes. Cambian el daño, el ruido o añaden efectos.</p>
+ <div class="tablewrap"><table><thead><tr><th>Variante</th><th>Efecto en el juego</th><th>Ingrediente extra</th></tr></thead><tbody>
+  <tr><td>Blindada (FMJ)</td><td>La normal. Sin modificadores.</td><td>—</td></tr>
+  <tr><td>Punta hueca</td><td>+30 % de daño contra objetivos sin armadura; no atraviesa enemigos.</td><td>Pepita de cobre</td></tr>
+  <tr><td>Perforante</td><td>Ignora el 50 % de la armadura y atraviesa 1 enemigo y bloques finos (cristal, hojas).</td><td>Pepita de hierro + carbón</td></tr>
+  <tr><td>Trazadora</td><td>Deja una estela visible; −10 % de daño.</td><td>Polvo de piedra luminosa</td></tr>
+  <tr><td>Incendiaria</td><td>Prende fuego al objetivo 4 s; −15 % de daño directo.</td><td>Polvo de blaze</td></tr>
+  <tr><td>Subsónica</td><td>Ruido −60 % (atrae menos zombis); −15 % de daño y −30 % de alcance.</td><td>Lana (amortiguador)</td></tr>
+ </tbody></table></div>
+ <h3 style="margin-top:26px">Cartuchos de escopeta y explosivos</h3>
+ <div class="tablewrap"><table><thead><tr><th>Cartucho</th><th>Comportamiento</th></tr></thead><tbody>
+  <tr><td>Perdigón fino</td><td>12 perdigones × 1,2 de daño, cono ancho, alcance 12 bloques. Ideal contra grupos.</td></tr>
+  <tr><td>Posta</td><td>9 perdigones × 2,5. El estándar.</td></tr>
+  <tr><td>Bala (slug)</td><td>1 proyectil × 14, alcance 40 bloques, poca dispersión.</td></tr>
+  <tr><td>Aliento de dragón</td><td>Cono de fuego de 8 bloques; incendia zombis y hierba.</td></tr>
+  <tr><td>Granada 40 mm HE</td><td>Explosión de radio 3 que no rompe bloques (regla de juego configurable).</td></tr>
+  <tr><td>Granada 40 mm de humo</td><td>Nube que hace que los zombis pierdan el objetivo 8 s.</td></tr>
+  <tr><td>Cohete</td><td>Explosión de radio 4; vuelo recto con estela.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="fabricacion" hidden>
+ <h2>Piezas y mesas de trabajo</h2>
+ <p>Como pediste, un arma se arma por piezas. Encontrar piezas en cofres es lo fácil; fabricarlas pide tres mesas y varios pasos.</p>
+ <div class="flow" style="margin:14px 0 22px">
+  <div class="step"><div class="k">Materia prima</div>Lingotes de hierro y cobre, madera, pólvora, redstone, carbón.</div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="k">Torno metálico</div>Lingotes a cañones, cerrojos, muelles y armazones. Consume carbón y tarda.</div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="k">Banco de armero</div>Encaja las piezas en huecos y sale el arma. También monta accesorios.</div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="k">Prensa de recarga</div>Casquillo + cebador + pólvora + proyectil = munición. Recicla casquillos vacíos.</div>
+ </div>
+ <div class="grid g2">
+  <div class="box"><h3>Piezas de un arma</h3>
+   <ul class="tight">
+    <li><b>Armazón o receptor</b>: pistola, subfusil, fusil, escopeta, pesado.</li>
+    <li><b>Cañón</b>: corto, medio, largo, de escopeta, pesado.</li>
+    <li><b>Mecanismo de disparo</b>: gatillo semiautomático o selector de fuego (permite automático).</li>
+    <li><b>Cerrojo o corredera</b>: define si es de cerrojo, palanca, bombeo o semiautomática.</li>
+    <li><b>Muelle recuperador</b>: necesario en semiautomáticas y automáticas.</li>
+    <li><b>Culata</b>: madera (civil) o polímero (militar). Reduce el retroceso.</li>
+    <li><b>Cargador</b>: uno por calibre; se puede ampliar.</li>
+   </ul>
+  </div>
+  <div class="box"><h3>Mesas nuevas</h3>
+   <ul class="tight">
+    <li><b>Mesa de trabajo normal</b>: solo armas improvisadas (tubo, clavos, ballesta).</li>
+    <li><b>Torno metálico</b>: bloque con horno interno. Una pieza tarda de 10 a 40 s según el nivel.</li>
+    <li><b>Banco de armero</b>: interfaz con huecos por pieza; muestra qué arma vas a obtener.</li>
+    <li><b>Prensa de recarga</b>: lotes de 4 a 16 balas según calibre.</li>
+   </ul>
+   <h3 style="margin-top:12px">Componentes de munición</h3>
+   <ul class="tight">
+    <li><b>Casquillo</b>: lingote de cobre en el torno = 8 casquillos.</li>
+    <li><b>Cebador</b>: pepita de hierro + redstone = 4 cebadores.</li>
+    <li><b>Pólvora refinada</b>: pólvora + carbón en la prensa.</li>
+    <li><b>Proyectil</b>: pepitas de hierro (o cobre para punta hueca).</li>
+   </ul>
+  </div>
+  <div class="box"><h3>Dónde se encuentran</h3>
+   <div class="tablewrap"><table><thead><tr><th>Nivel</th><th>Cofres</th></tr></thead><tbody>
+    <tr><td><span class="tier imp">Improvisado</span></td><td>Aldeas, naufragios, mazmorras. Común.</td></tr>
+    <tr><td><span class="tier civ">Civil</span></td><td>Herrería, minas abandonadas, puestos de saqueadores.</td></tr>
+    <tr><td><span class="tier mil">Militar</span></td><td>Fortalezas, ciudades antiguas, zombis soldado (rara vez).</td></tr>
+    <tr><td><span class="tier esp">Especial</span></td><td>Solo piezas sueltas en estructuras del fin y bastiones.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="box"><h3>Accesorios</h3>
+   <ul class="tight">
+    <li><b>Mira de punto rojo</b>: apunta más rápido, zoom ×1,25.</li>
+    <li><b>Mira telescópica</b>: ×4 o ×8, para fusiles de tirador y francotirador.</li>
+    <li><b>Silenciador</b>: divide el ruido entre 3.</li>
+    <li><b>Empuñadura vertical</b>: −25 % de retroceso vertical.</li>
+    <li><b>Cargador ampliado</b>: +50 % de capacidad, recarga más lenta.</li>
+    <li><b>Bayoneta</b>: ataque cuerpo a cuerpo de 6 de daño.</li>
+    <li><b>Linterna</b>: ilumina hacia donde miras (fase tardía).</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="mecanicas" hidden>
+ <h2>Cómo funciona un disparo</h2>
+ <div class="grid g2">
+  <div class="box"><h3>Balas instantáneas</h3><p>Las armas de fuego no lanzan flechas. Cuando aprietas el gatillo, el servidor traza una línea desde tus ojos hasta el alcance del arma y daña lo primero que toque. Es como lo hacen los mods de armas más usados porque es preciso y no se atasca con balas lentas.</p></div>
+  <div class="box"><h3>Proyectiles físicos</h3><p>Solo granadas, cohetes, bengalas, virotes, flechas y arpones vuelan como objetos con gravedad, porque ahí la trayectoria es parte del juego.</p></div>
+  <div class="box"><h3>Disparo a la cabeza</h3><p>Si el impacto cae en el cuarto superior del zombi, el daño se multiplica ×2 (×1,5 en escopetas). Una pistola de 9 mm tumba un zombi en 4 tiros al cuerpo o 2 a la cabeza.</p></div>
+  <div class="box"><h3>Caída de daño</h3><p>A partir de la mitad del alcance el daño baja de forma lineal hasta el 50 % en el límite. Las escopetas caen más rápido.</p></div>
+  <div class="box"><h3>Cadencia en ticks</h3><p>El juego va a 20 ticks por segundo. 600 disparos por minuto son 2 ticks entre tiros. Más de 1200 por minuto (la ametralladora rotativa) se resuelve disparando 2 balas en el mismo tick.</p></div>
+  <div class="box"><h3>Retroceso y dispersión</h3><p>Cada tiro sube la cámara y la mueve un poco a los lados. Agacharte lo reduce un 40 %. Correr o saltar abre la dispersión; apuntar con clic derecho la cierra y hace zoom.</p></div>
+  <div class="box"><h3>Controles</h3><ul class="tight"><li>Clic izquierdo: disparar (mantener en automáticas).</li><li>Clic derecho: apuntar.</li><li>R: recargar o desencasquillar.</li><li>B: cambiar modo de fuego.</li></ul></div>
+  <div class="box"><h3>Recarga</h3><p>Por cargador (se cambia entero) o uno a uno (revólver, escopeta de bombeo, palanca). La recarga uno a uno se puede cortar disparando.</p></div>
+  <div class="box"><h3>Ruido que atrae zombis</h3><p>Cada disparo avisa a los zombis dentro de su radio de ruido, aunque no te vean. Es la mecánica central: disparar tiene coste. El silenciador y la munición subsónica lo reducen.</p></div>
+  <div class="box"><h3>Desgaste y encasquillado</h3><p>Las armas tienen durabilidad. Por debajo del 20 % pueden encasquillarse; pulsa R para despejar. Se reparan en el banco de armero con la pieza correspondiente.</p></div>
+  <div class="box"><h3>Casquillos</h3><p>Al disparar caen casquillos vacíos al suelo. Recogerlos ahorra cobre en la prensa.</p></div>
+  <div class="box"><h3>Penetración</h3><p>Las balas de fusil y la munición perforante atraviesan zombis en fila y bloques finos. Las balas de pistola se quedan en el primero.</p></div>
+ </div>
+</section>
+
+<section id="tecnica" hidden>
+ <h2>Arquitectura técnica</h2>
+ <p>Así se va a programar sobre la plantilla actual (Fabric, nombres oficiales de Mojang, código común y de cliente separados).</p>
+ <div class="grid g2">
+  <div class="box"><h3>Armas definidas por datos</h3><p>Un único <code>GunItem</code> genérico. Cada arma es un archivo JSON en <code>data/&lt;mod&gt;/guns/</code> con daño, cadencia, cargador, modos y piezas. Añadir un arma nueva es añadir un JSON, sin tocar Java. El servidor los carga al iniciar y los envía al cliente.</p></div>
+  <div class="box"><h3>Estado del arma</h3><p>En 1.21.1 los objetos guardan datos con componentes. Uno propio, <code>GunState</code>, guarda balas en el cargador, tipo de munición cargada, modo de fuego, desgaste y accesorios.</p></div>
+  <div class="box"><h3>Red</h3><p>El cliente envía paquetes de disparo, recarga y cambio de modo. El servidor valida la cadencia y la munición, traza el disparo y aplica un tipo de daño propio <code>bullet</code>. Así nadie puede disparar más rápido de lo permitido.</p></div>
+  <div class="box"><h3>Entrada</h3><p>Un mixin de cliente evita el golpe normal con clic izquierdo cuando llevas un arma. R y B se registran como teclas configurables.</p></div>
+  <div class="box"><h3>Cliente</h3><p>Retroceso aplicado a la cámara, zoom al apuntar, contador de balas en pantalla, fogonazo y trazadoras con partículas, sonidos propios por arma.</p></div>
+  <div class="box"><h3>Modelos y animaciones</h3><p>Primero modelos de Blockbench como los actuales. Después GeckoLib para animar disparo, recarga y desenfundado. Es la librería que usan los mods animados de Fabric.</p></div>
+  <div class="box"><h3>Mesas</h3><p>Cada mesa es un bloque con su propia interfaz y un tipo de receta propio (<code>gunsmithing</code>, <code>reloading</code>, <code>lathe</code>), también en JSON.</p></div>
+  <div class="box"><h3>Pendiente de decidir</h3><p>El mod aún se llama <code>template-mod</code> con el paquete <code>com.example</code>. Conviene renombrarlo antes de la fase 1 (por ejemplo, id <code>zombimod</code>), porque cambiarlo después rompe los mundos guardados.</p></div>
+ </div>
+</section>
+
+<section id="fases" hidden>
+ <h2>Fases de construcción</h2>
+ <p>Cada fase se prueba en el juego antes de pasar a la siguiente.</p>
+ <div class="phase now"><div class="n">1</div><div><h3>Núcleo de disparo</h3><p>Balas instantáneas, cargador, recarga con R, contador en pantalla y sonidos básicos. Tres armas para probar: pistola de servicio 9 mm, escopeta de bombeo y fusil 7.62×39, con sus tres municiones. Sustituye al lanzador de práctica.</p></div></div>
+ <div class="phase"><div class="n">2</div><div><h3>Fabricación</h3><p>Torno, banco de armero y prensa de recarga. Piezas por arma, componentes de munición y botín en cofres por nivel.</p></div></div>
+ <div class="phase"><div class="n">3</div><div><h3>Catálogo ampliado</h3><p>Resto de pistolas, subfusiles, escopetas, fusiles y carabinas. Modos de fuego y variantes de munición.</p></div></div>
+ <div class="phase"><div class="n">4</div><div><h3>Accesorios y apuntado</h3><p>Miras, silenciador, empuñadura, cargadores ampliados. Desgaste, encasquillado y casquillos.</p></div></div>
+ <div class="phase"><div class="n">5</div><div><h3>Animaciones y efectos</h3><p>Modelos animados con GeckoLib, fogonazo, trazadoras, impactos en bloques.</p></div></div>
+ <div class="phase"><div class="n">6</div><div><h3>Zombis contra armas</h3><p>Ruido que atrae hordas, disparos a la cabeza, zombis con armadura y zombis soldado que sueltan piezas.</p></div></div>
+ <div class="phase"><div class="n">7</div><div><h3>Armas especiales</h3><p>Francotiradores pesados, ametralladoras, lanzagranadas, lanzacohetes, lanzallamas y la ametralladora emplazada.</p></div></div>
+ <div class="note" style="margin-top:18px">Las cifras de daño y cadencia son un punto de partida para que el juego sea divertido, no una copia del mundo real. Se ajustan probando.</div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap sources">
+  <b>Fuentes consultadas</b>:
+  <a href="https://modrinth.com/mod/vics-point-blank">Vic's Point Blank</a> ·
+  <a href="https://modrinth.com/mod/tacz-raycast">TACZ Raycast</a> ·
+  <a href="https://modrinth.com/mod/gun-mod-by-pisankus">Gun mod by pisankus</a> ·
+  <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-simple-animated-guns">Simple Animated Guns (Fabric)</a> ·
+  <a href="https://en.wikipedia.org/wiki/Firearm">Firearm (Wikipedia)</a>
+ </div>
+</footer>
+
+<script>
+const CLASES={pis:"Pistolas y revólveres",smg:"Subfusiles",esc:"Escopetas",asa:"Fusiles de asalto",car:"Carabinas y tirador",fra:"Francotirador",ame:"Ametralladoras",lan:"Lanzadores y especiales"};
+const NIVEL={imp:"Improvisado",civ:"Civil",mil:"Militar",esp:"Especial"};
+const PZ={pis:["Armazón de pistola","Cañón corto","Mecanismo","Corredera","Muelle","Cargador"],rev:["Armazón de revólver","Cañón corto","Mecanismo","Tambor"],smg:["Receptor de subfusil","Cañón corto","Selector de fuego","Cerrojo","Muelle","Culata","Cargador"],esc:["Receptor de escopeta","Cañón de escopeta","Mecanismo","Culata de madera"],escs:["Receptor de escopeta","Cañón de escopeta","Mecanismo","Cerrojo","Muelle","Culata"],asa:["Receptor de fusil","Cañón medio","Selector de fuego","Cerrojo","Muelle","Culata de polímero","Guardamanos","Cargador"],car:["Receptor de fusil","Cañón largo","Mecanismo","Cerrojo","Culata de madera"],fra:["Receptor de fusil","Cañón largo","Mecanismo","Cerrojo","Culata","Mira telescópica"],ame:["Receptor pesado","Cañón pesado","Selector de fuego","Cerrojo","Muelle","Bípode","Caja de munición"],imp:["Tubo de hierro","Mecanismo simple","Madera"]};
+// id, nombre, inspiración, clase, nivel, modo, munición, cargador, daño, perdigones, rpm, alcance, retroceso(1-5), recarga s, ruido bloques, piezas, fase
+const W=[
+["Pistola de clavos","Clavadora neumática de obra","pis","imp","Semiautomático","Clavos",20,3,1,300,12,1,2.0,6,"imp",3],
+["Pistola de tubo","Arma casera de un tiro","pis","imp","Tiro único","9 mm",1,5,1,30,20,2,2.5,24,"imp",3],
+["Pistola .22 deportiva","Pistola de tiro olímpico","pis","civ","Semiautomático",".22 LR",10,3,1,400,30,1,1.6,12,"pis",3],
+["Pistola compacta 9 mm","Pistola de bolsillo","pis","civ","Semiautomático","9 mm",12,5,1,400,30,2,1.5,28,"pis",3],
+["Pistola de servicio 9 mm","Pistola policial de polímero","pis","civ","Semiautomático","9 mm",17,5,1,450,35,2,1.6,28,"pis",1],
+["Pistola .45 de acero","Pistola clásica de armazón de acero","pis","civ","Semiautomático",".45 ACP",8,6,1,350,32,3,1.7,30,"pis",3],
+["Revólver .357","Revólver de doble acción","pis","civ","Doble acción",".357 Magnum",6,9,1,200,40,3,2.8,34,"rev",3],
+["Revólver .44 Magnum","Revólver de cañón largo","pis","civ","Doble acción",".44 Magnum",6,11,1,150,45,4,3.0,38,"rev",3],
+["Pistola pesada .50","Pistola de gas de gran calibre","pis","mil","Semiautomático",".50 AE",7,13,1,180,45,5,2.0,40,"pis",3],
+["Pistola automática 9 mm","Pistola con selector de ráfaga","pis","mil","Automático","9 mm",33,4.5,1,1100,25,3,1.8,28,"smg",3],
+["Pistola de bengalas","Pistola de señales","pis","civ","Tiro único","Bengala",1,4,1,30,60,1,1.5,20,"imp",7],
+["Subfusil 9 mm","Subfusil de cerrojo retardado","smg","mil","Auto / ráfaga / semi","9 mm",30,5,1,800,40,2,2.2,26,"smg",3],
+["Subfusil compacto","Subfusil de cerrojo abierto","smg","mil","Automático","9 mm",32,4.5,1,600,30,2,2.0,28,"smg",3],
+["Subfusil .45 de tambor","Subfusil de entreguerras","smg","mil","Automático",".45 ACP",50,6,1,700,35,3,3.5,30,"smg",3],
+["Arma de defensa 5.7","Arma compacta de cargador superior","smg","mil","Automático","5.7×28 mm",50,5,1,900,45,2,2.6,26,"smg",3],
+["Subfusil de tubo","Subfusil de guerra de fabricación simple","smg","imp","Automático","9 mm",32,4.5,1,550,25,3,2.4,30,"imp",3],
+["Escopeta de tubo","Escopeta casera de un tiro","esc","imp","Tiro único","Calibre 12",1,2,8,30,12,4,2.2,36,"imp",3],
+["Escopeta recortada","Dos cañones recortados","esc","civ","Basculante","Calibre 12",2,2.5,9,120,10,4,2.6,38,"esc",3],
+["Escopeta de dos cañones","Escopeta de caza basculante","esc","civ","Basculante","Calibre 12",2,2.5,9,120,18,3,2.6,38,"esc",3],
+["Escopeta de bombeo","Escopeta de corredera clásica","esc","civ","Bombeo","Calibre 12",6,2.5,9,60,20,4,0.5,36,"esc",1],
+["Escopeta semiautomática","Escopeta táctica de gas","esc","mil","Semiautomático","Calibre 12",7,2.5,9,200,22,4,0.45,36,"escs",3],
+["Escopeta de palanca","Escopeta de acción de palanca","esc","civ","Palanca","Calibre 12",5,2.5,9,70,20,4,0.5,36,"esc",3],
+["Escopeta automática de tambor","Escopeta automática de cargador de tambor","esc","mil","Automático","Calibre 12",20,2.5,9,300,18,3,3.5,38,"escs",7],
+["Fusil 7.62×39","Fusil de asalto de pistón largo","asa","mil","Auto / semi","7.62×39 mm",30,8,1,600,70,3,2.5,48,"asa",1],
+["Carabina 5.56","Carabina de acción directa por gas","asa","mil","Auto / semi","5.56×45 mm",30,7,1,750,80,2,2.3,46,"asa",3],
+["Fusil bullpup 5.56","Fusil con cargador tras el gatillo","asa","mil","Auto / ráfaga","5.56×45 mm",30,7,1,850,80,2,2.4,46,"asa",3],
+["Fusil 5.45","Fusil de asalto de calibre reducido","asa","mil","Automático","5.45×39 mm",30,7,1,650,75,2,2.5,46,"asa",3],
+["Fusil de combate 7.62×51","Fusil de batalla de calibre completo","asa","mil","Semi / auto","7.62×51 mm",20,10,1,600,100,4,2.8,52,"asa",3],
+["Carabina .22 de palanca","Carabina de granja","car","civ","Palanca",".22 LR",15,3.5,1,120,50,1,0.3,14,"car",3],
+["Carabina de palanca .30-30","Carabina de vaquero","car","civ","Palanca",".30-30",6,10,1,80,90,3,0.4,44,"car",3],
+["Carabina semiautomática","Carabina con peine de carga","car","civ","Semiautomático","7.62×39 mm",10,8,1,300,80,3,2.0,48,"car",3],
+["Fusil de tirador","Fusil de tirador designado","car","mil","Semiautomático","7.62×51 mm",20,11,1,250,120,3,2.6,52,"fra",3],
+["Fusil de caza de cerrojo","Fusil de caza mayor","fra","civ","Cerrojo","7.62×51 mm",5,14,1,45,150,4,3.0,52,"fra",3],
+["Fusil de precisión .338","Fusil de precisión de largo alcance","fra","mil","Cerrojo",".338",5,18,1,40,200,5,3.2,60,"fra",7],
+["Fusil antimaterial .50","Fusil semiautomático de gran calibre","fra","mil","Semiautomático",".50 BMG",10,30,1,90,250,5,4.0,80,"fra",7],
+["Ametralladora ligera 5.56","Ametralladora de escuadra","ame","mil","Automático","5.56×45 mm",100,7,1,800,80,3,6.0,46,"ame",7],
+["Ametralladora media 7.62×51","Ametralladora de uso general con cinta","ame","mil","Automático","7.62×51 mm",100,10,1,600,100,4,7.0,52,"ame",7],
+["Ametralladora pesada emplazada","Ametralladora pesada sobre trípode (bloque)","ame","esp","Automático",".50 BMG",100,28,1,500,150,2,8.0,80,"ame",7],
+["Ametralladora rotativa","Ametralladora de cañones giratorios","ame","esp","Automático (arranque)","7.62×51 mm",500,9,1,2400,80,2,10,64,"ame",7],
+["Ballesta de repetición","Ballesta de palanca con depósito","lan","imp","Palanca","Virote",5,8,1,60,50,1,2.5,4,"imp",3],
+["Arco compuesto","Arco de poleas","lan","civ","Tiro único","Flecha",1,9,1,40,60,1,0.8,3,"imp",3],
+["Lanzagranadas de un tiro","Lanzagranadas basculante de 40 mm","lan","mil","Basculante","Granada 40 mm",1,20,1,20,60,4,2.5,64,"esc",7],
+["Lanzagranadas de tambor","Lanzagranadas revólver de 6 tiros","lan","mil","Doble acción","Granada 40 mm",6,20,1,60,60,4,6.0,64,"rev",7],
+["Lanzacohetes","Lanzador de hombro","lan","mil","Tiro único","Cohete",1,35,1,10,100,5,4.0,80,"imp",7],
+["Lanzallamas","Lanzallamas de mochila","lan","esp","Continuo","Combustible",100,2,1,1200,8,1,4.0,30,"imp",7],
+["Arpón neumático","Fusil de pesca submarina","lan","civ","Tiro único","Arpón",1,10,1,30,25,2,2.0,6,"imp",3]
+];
+const A=[
+[".22 LR",3,"Casquillo, cebador, pólvora, pepita de hierro",16],
+["9 mm",5,"Casquillo, cebador, pólvora, pepita de hierro",12],
+[".45 ACP",6,"Casquillo, cebador, pólvora ×2, pepita de hierro",10],
+["5.7×28 mm",5,"Casquillo, cebador, pólvora, pepita de hierro + carbón (perfora)",12],
+[".357 Magnum",9,"Casquillo, cebador, pólvora ×2, pepita de hierro",8],
+[".44 Magnum",11,"Casquillo, cebador, pólvora ×2, pepita de hierro ×2",6],
+[".50 AE",13,"Casquillo ×2, cebador, pólvora ×2, pepita de hierro ×2",6],
+["5.56×45 mm",7,"Casquillo, cebador, pólvora refinada, pepita de hierro",10],
+["5.45×39 mm",7,"Casquillo, cebador, pólvora refinada, pepita de hierro",10],
+["7.62×39 mm",8,"Casquillo, cebador, pólvora refinada, pepita de hierro",8],
+[".30-30",10,"Casquillo, cebador, pólvora refinada, pepita de hierro ×2",6],
+["7.62×51 mm",10,"Casquillo, cebador, pólvora refinada ×2, pepita de hierro ×2",6],
+[".338",18,"Casquillo ×2, cebador, pólvora refinada ×2, lingote de hierro",4],
+[".50 BMG",30,"Casquillo ×3, cebador, pólvora refinada ×3, lingote de hierro",4],
+["Calibre 12",22.5,"Casquillo, papel, cebador, pólvora, pepitas de hierro ×3",6],
+["Granada 40 mm",20,"Casquillo ×2, cebador, TNT, pepitas de hierro",2],
+["Cohete",35,"Lingote de hierro, TNT ×2, pólvora ×2, cohete de fuegos",1],
+["Combustible",2,"Cubo de lava o carbón ×4 en la prensa (depósito de 100)",1],
+["Clavos",3,"Pepita de hierro",8],
+["Virote",8,"Palo, pepita de hierro, pluma",4],
+["Flecha",9,"La de Minecraft",4],
+["Bengala",4,"Papel, pólvora, polvo de piedra luminosa",2],
+["Arpón",10,"Varilla de hierro (lingote en torno)",2]
+];
+const weapons=W.map(r=>({n:r[0],ref:r[1],c:r[2],t:r[3],m:r[4],a:r[5],mag:r[6],d:r[7],p:r[8],rpm:r[9],rng:r[10],rec:r[11],rel:r[12],noise:r[13],pz:r[14],fase:r[15]}));
+const $=s=>document.querySelector(s);
+document.getElementById("nW").textContent=weapons.length;
+document.getElementById("nA").textContent=A.length;
+function opts(sel,map,all){sel.innerHTML=`<option value="">${all}</option>`+Object.entries(map).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
+opts($("#fClase"),CLASES,"Todas");opts($("#fNivel"),NIVEL,"Todos");
+const modos=[...new Set(weapons.map(w=>w.m))].sort();
+$("#fModo").innerHTML='<option value="">Todos</option>'+modos.map(m=>`<option>${m}</option>`).join("");
+const fmt=n=>String(n).replace(".",",");
+const ticks=rpm=>{const t=1200/rpm;return t>=1?fmt(Math.round(t*10)/10)+" ticks":"2 por tick"};
+const toKill=w=>Math.ceil(20/(w.d*w.p));
+function bar(label,v,max,txt,cls=""){return `<span>${label}</span><span class="bar ${cls}"><i style="width:${Math.min(100,v/max*100)}%"></i></span><span>${txt}</span>`}
+function render(){
+ const c=$("#fClase").value,t=$("#fNivel").value,m=$("#fModo").value,q=$("#fBuscar").value.trim().toLowerCase();
+ const list=weapons.filter(w=>(!c||w.c===c)&&(!t||w.t===t)&&(!m||w.m===m)&&(!q||(w.n+" "+w.ref+" "+w.a+" "+CLASES[w.c]).toLowerCase().includes(q)));
+ $("#count").textContent=list.length+" de "+weapons.length;
+ $("#cards").innerHTML=list.map((w,i)=>{
+  const dmg=w.p>1?`${w.p}×${fmt(w.d)}`:fmt(w.d);
+  return `<button class="card" type="button" aria-expanded="false" data-i="${weapons.indexOf(w)}">
+   <div class="head"><div><h3>${w.n}</h3><div class="ref">Inspirada en: ${w.ref}</div></div><span class="tier ${w.t}">${NIVEL[w.t]}</span></div>
+   <div class="chips"><span class="chip">${CLASES[w.c]}</span><span class="chip">${w.m}</span><span class="chip ammo">${w.a}</span><span class="chip">Cargador ${w.mag}</span></div>
+   <div class="bars">${bar("Daño",w.d*w.p,30,dmg,"dmg")}${bar("Cadencia",Math.log10(w.rpm),Math.log10(2400),w.rpm+"/min")}${bar("Alcance",w.rng,250,w.rng+" bl")}${bar("Retroceso",w.rec,5,w.rec+"/5")}</div>
+   <div class="detail" hidden><dl>
+    <dt>Tiros a zombi</dt><dd>${toKill(w)} al cuerpo · ${Math.ceil(20/(w.d*w.p*(w.c==="esc"?1.5:2)))} a la cabeza</dd>
+    <dt>Entre disparos</dt><dd>${ticks(w.rpm)}</dd>
+    <dt>Recarga</dt><dd>${fmt(w.rel)} s${w.rel<1?" por cartucho":""}</dd>
+    <dt>Ruido</dt><dd>${w.noise} bloques</dd>
+    <dt>Piezas</dt><dd>${PZ[w.pz].join(", ")}</dd>
+    <dt>Fase</dt><dd>${w.fase}</dd>
+   </dl></div></button>`}).join("")||'<p>Ninguna arma coincide con esos filtros.</p>';
+}
+["#fClase","#fNivel","#fModo"].forEach(s=>$(s).addEventListener("change",render));
+$("#fBuscar").addEventListener("input",render);
+$("#cards").addEventListener("click",e=>{const b=e.target.closest(".card");if(!b)return;const d=b.querySelector(".detail");d.hidden=!d.hidden;b.setAttribute("aria-expanded",String(!d.hidden))});
+render();
+// munición
+const usedBy=a=>weapons.filter(w=>w.a===a).map(w=>w.n);
+$("#ammoTable tbody").innerHTML=A.map(([n,d,comp,lote])=>{const u=usedBy(n);const pel=n==="Calibre 12"?"9×2,5 (posta)":fmt(d);return `<tr><td><b>${n}</b></td><td class="num">${pel}</td><td class="num">${Math.ceil(20/d)}</td><td>${u.length?u.join(", "):"—"}</td><td>${comp}</td><td class="num">×${lote}</td></tr>`}).join("");
+// pestañas
+const ids=["armas","municion","fabricacion","mecanicas","tecnica","fases"];
+function show(){const h=(location.hash||"#armas").slice(1);const cur=ids.includes(h)?h:"armas";ids.forEach(id=>document.getElementById(id).hidden=id!==cur);document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});show();
+</script>

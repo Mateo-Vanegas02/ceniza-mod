@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ceniza:block/reloading_press",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "ceniza:block/reloading_press",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "ceniza:block/reloading_press",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ceniza:block/reloading_press",
+   "y": 270
+  }
+ }
+}

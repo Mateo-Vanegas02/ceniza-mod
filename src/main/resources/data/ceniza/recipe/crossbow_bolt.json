@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:iron_nugget"
+  },
+  {
+   "item": "minecraft:feather"
+  }
+ ],
+ "result": {
+  "id": "ceniza:crossbow_bolt",
+  "count": 4
+ }
+}

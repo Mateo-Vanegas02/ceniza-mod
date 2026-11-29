@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " IS",
+  "BMS",
+  " IS"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "B": {
+   "item": "minecraft:bow"
+  },
+  "M": {
+   "item": "ceniza:simple_mechanism"
+  }
+ },
+ "result": {
+  "id": "ceniza:compound_bow",
+  "count": 1
+ }
+}

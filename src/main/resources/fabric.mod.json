@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "ceniza",
+	"version": "${version}",
+	"name": "Ceniza",
+	"description": "Apocalipsis zombi: el Moho Ceniza ha infectado a los muertos. Armas por piezas, munición, mesas de armero y zombis nuevos.",
+	"authors": [
+		"NEXA"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/ceniza/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.ceniza.Ceniza"
+		],
+		"client": [
+			"com.ceniza.client.CenizaClient"
+		]
+	},
+	"mixins": [
+		"ceniza.mixins.json",
+		{
+			"config": "ceniza.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

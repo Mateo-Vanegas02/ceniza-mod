@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "WWC",
+  "SMW",
+  " W "
+ ],
+ "key": {
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "C": {
+   "item": "minecraft:crossbow"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "M": {
+   "item": "ceniza:simple_mechanism"
+  }
+ },
+ "result": {
+  "id": "ceniza:repeating_crossbow",
+  "count": 1
+ }
+}
