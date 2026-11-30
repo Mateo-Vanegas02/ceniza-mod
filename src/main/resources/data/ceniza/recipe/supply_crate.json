@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "ceniza:scrap_metal"
+    }
+  },
+  "result": {
+    "id": "ceniza:supply_crate",
+    "count": 1
+  }
+}

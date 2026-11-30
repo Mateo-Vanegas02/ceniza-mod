@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/cracked_concrete"
+      },
+      {
+        "model": "ceniza:block/cracked_concrete",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/cracked_concrete",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/cracked_concrete",
+        "y": 270
+      }
+    ]
+  }
+}

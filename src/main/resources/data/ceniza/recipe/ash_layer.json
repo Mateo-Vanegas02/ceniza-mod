@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ceniza:ash_block"
+    }
+  ],
+  "result": {
+    "id": "ceniza:ash_layer",
+    "count": 4
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ceniza:block/rusted_metal",
+    "side": "ceniza:block/rusted_sheet_metal"
+  }
+}

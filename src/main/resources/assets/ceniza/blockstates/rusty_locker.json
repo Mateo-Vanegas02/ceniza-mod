@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ceniza:block/rusty_locker"
+    },
+    "facing=east": {
+      "model": "ceniza:block/rusty_locker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ceniza:block/rusty_locker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ceniza:block/rusty_locker",
+      "y": 270
+    }
+  }
+}

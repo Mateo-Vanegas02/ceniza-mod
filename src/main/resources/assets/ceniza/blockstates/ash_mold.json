@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/ash_mold"
+      },
+      {
+        "model": "ceniza:block/ash_mold",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/ash_mold",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/ash_mold",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "ceniza:scrap_metal"
+    }
+  },
+  "result": {
+    "id": "ceniza:rusted_sheet_metal",
+    "count": 4
+  }
+}

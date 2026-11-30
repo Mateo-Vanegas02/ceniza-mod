@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "ceniza:cloth_rag"
+    }
+  },
+  "result": {
+    "id": "ceniza:bandage",
+    "count": 2
+  }
+}

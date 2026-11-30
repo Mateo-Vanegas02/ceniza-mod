@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "SSS",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "ceniza:cloth_rag"
+    },
+    "S": {
+      "tag": "minecraft:sand"
+    }
+  },
+  "result": {
+    "id": "ceniza:sandbags",
+    "count": 6
+  }
+}

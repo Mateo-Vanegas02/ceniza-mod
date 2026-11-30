@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/blood_stain"
+      },
+      {
+        "model": "ceniza:block/blood_stain",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/blood_stain",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/blood_stain",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR"
+  ],
+  "key": {
+    "R": {
+      "item": "ceniza:cloth_rag"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "id": "ceniza:duct_tape",
+    "count": 2
+  }
+}

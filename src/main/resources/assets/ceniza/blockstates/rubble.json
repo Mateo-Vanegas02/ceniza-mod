@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/rubble"
+      },
+      {
+        "model": "ceniza:block/rubble",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/rubble",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/rubble",
+        "y": 270
+      }
+    ]
+  }
+}

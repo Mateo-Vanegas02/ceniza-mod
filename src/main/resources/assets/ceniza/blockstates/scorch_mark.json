@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/scorch_mark"
+      },
+      {
+        "model": "ceniza:block/scorch_mark",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/scorch_mark",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/scorch_mark",
+        "y": 270
+      }
+    ]
+  }
+}

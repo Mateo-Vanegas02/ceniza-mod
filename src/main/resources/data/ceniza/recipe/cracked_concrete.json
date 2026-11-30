@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "minecraft:light_gray_concrete"
+  },
+  "result": {
+    "id": "ceniza:cracked_concrete"
+  },
+  "experience": 0.05,
+  "cookingtime": 200
+}

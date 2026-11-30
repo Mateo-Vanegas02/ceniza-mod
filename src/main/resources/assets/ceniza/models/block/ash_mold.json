@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "top": "ceniza:block/ash_mold_top",
+    "side": "ceniza:block/ash_mold_side"
+  }
+}

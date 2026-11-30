@@ -39,6 +39,9 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": version
 	}
+
+	// Datos con rutas muy profundas (etiquetas de estructuras) viven en src/extra.
+	from("src/extra")
 }
 
 tasks.withType(JavaCompile).configureEach {

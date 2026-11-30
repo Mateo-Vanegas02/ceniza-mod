@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "ceniza:ash_layer"
+    }
+  },
+  "result": {
+    "id": "ceniza:ash_block",
+    "count": 1
+  }
+}

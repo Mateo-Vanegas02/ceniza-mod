@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ceniza:block/toxic_barrel"
+      },
+      {
+        "model": "ceniza:block/toxic_barrel",
+        "y": 90
+      },
+      {
+        "model": "ceniza:block/toxic_barrel",
+        "y": 180
+      },
+      {
+        "model": "ceniza:block/toxic_barrel",
+        "y": 270
+      }
+    ]
+  }
+}

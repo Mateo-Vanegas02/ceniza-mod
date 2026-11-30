@@ -1,0 +1,71 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:dark_forest",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:windswept_hills",
+    "minecraft:cherry_grove",
+    "minecraft:swamp",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:grove",
+    "minecraft:wooded_badlands",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:windswept_savanna",
+    "minecraft:old_growth_spruce_taiga"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "ceniza:walker",
+          "weight": 10,
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "type": "ceniza:runner",
+          "weight": 4,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "ceniza:crawler",
+          "weight": 4,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "ceniza:brute",
+          "weight": 1,
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    }
+  },
+  "terrain_adaptation": "beard_box",
+  "start_pool": "ceniza:military_checkpoint",
+  "size": 1,
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false,
+  "start_height": {
+    "absolute": -1
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

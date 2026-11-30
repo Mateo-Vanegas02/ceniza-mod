@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ceniza:block/survivor_remains"
+    },
+    "facing=east": {
+      "model": "ceniza:block/survivor_remains",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ceniza:block/survivor_remains",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ceniza:block/survivor_remains",
+      "y": 270
+    }
+  }
+}

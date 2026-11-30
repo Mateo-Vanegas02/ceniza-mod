@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "ceniza:asphalt"
+  },
+  "result": {
+    "id": "ceniza:cracked_asphalt"
+  },
+  "experience": 0.05,
+  "cookingtime": 200
+}
