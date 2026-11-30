@@ -1,0 +1,735 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:mold_spores",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rotten_flesh",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:cloth_rag",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:dog_tags",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:scrap_metal",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_meal",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:mold_core",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:survivor_note",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:antibiotics",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_22lr",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_3030",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_357",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_44",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_45acp",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_762",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_762x51",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_9mm",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:crossbow_bolt",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:flare",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:harpoon",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:nails",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:shell_12ga",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_338",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_45acp",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_50ae",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_50bmg",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_545",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_556",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_57",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_762",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_762x51",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:ammo_9mm",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:fuel_canister",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:grenade_40mm",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:shell_12ga",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:sport_pistol_22",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:compact_pistol",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:service_pistol",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:steel_pistol_45",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:revolver_357",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:revolver_44",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:flare_gun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:sawed_off",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:double_barrel",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:pump_shotgun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:lever_shotgun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:lever_22",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:lever_3030",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:semi_carbine",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:hunting_rifle",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:compound_bow",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:harpoon_gun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:heavy_pistol_50",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:machine_pistol",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:smg_9mm",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:compact_smg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:drum_smg_45",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:pdw_57",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:semi_shotgun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:drum_shotgun",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:assault_rifle",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:carbine_556",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:bullpup_556",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:rifle_545",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:battle_rifle",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:dmr",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:precision_338",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:antimateriel_50",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:lmg_556",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:gpmg_762",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:grenade_launcher",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:drum_grenade_launcher",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ceniza:rocket_launcher",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
