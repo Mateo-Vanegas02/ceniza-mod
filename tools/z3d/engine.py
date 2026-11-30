@@ -271,8 +271,39 @@ def texel_samples(model):
             P = local @ R.T + T
             N = np.tile(R @ np.array(nl, float), (len(s), 1))
             px = (int(round(u * S)) + ii.ravel(), int(round(v * S)) + jj.ravel())
-            recs.append(dict(cube=c, face=fname, s=s, t=t, P=P, N=N, local=local, px=px, pw=pw, ph=ph))
+            Ts = R @ np.array(ex, float); Ts /= max(1e-9, np.linalg.norm(Ts))
+            Tt = R @ np.array(ey, float); Tt /= max(1e-9, np.linalg.norm(Tt))
+            recs.append(dict(cube=c, face=fname, s=s, t=t, P=P, N=N, local=local, px=px, pw=pw, ph=ph, Ts=Ts, Tt=Tt))
     return recs
+
+
+def relief_height(P, seed=0):
+    """Altura del relieve de la superficie (arrugas, poros, verrugas, grietas). Unidades de modelo."""
+    base = 0.30 * fbm(P, 0.55, 3, seed + 501)
+    grain = 0.22 * vnoise(P, 2.7, seed + 503) + 0.10 * vnoise(P, 5.1, seed + 509)
+    lumps = vnoise(P, 0.95, seed + 507)
+    warts = 0.55 * np.clip((lumps - 0.35) / 0.35, 0, 1) ** 1.5
+    crease = 1 - np.clip(ridge(P, 0.42, seed + 511) / 0.06, 0, 1)
+    crack = 1 - np.clip(ridge(P, 0.9, seed + 513) / 0.035, 0, 1)
+    crack *= np.clip(fbm(P, 0.2, 2, seed + 517) * 3, 0, 1)
+    return base + grain + warts - 0.55 * crease - 0.7 * crack, crease, crack
+
+
+def relief_light(P, Ts, Tt, N, strength, seed=0):
+    """Sombreado de relieve horneado: gradiente de la altura con luz cenital ligeramente lateral."""
+    e = 0.25
+    h, crease, crack = relief_height(P, seed)
+    hs, _, _ = relief_height(P + Ts[None] * e, seed)
+    ht, _, _ = relief_height(P + Tt[None] * e, seed)
+    gs, gt = (hs - h) / e, (ht - h) / e
+    # dirección de luz en el plano de la cara: arriba (−Y modelo) y un poco a la izquierda
+    L = np.array([-0.45, -1.0, -0.35])
+    ls, lt = float(Ts @ L), float(Tt @ L)
+    shade = 1.0 + 0.16 * (gs * ls + gt * lt)
+    cav = 1.0 - 0.28 * crease - 0.42 * crack - 0.12 * np.clip(-h, 0, 1)
+    speck = 1.0 + 0.06 * vnoise(P, 4.0, seed + 521)
+    out = 1.0 + strength * (np.clip(shade, 0.6, 1.35) * cav * speck - 1.0)
+    return out
 
 
 def paint(model, materials, ao_strength=0.75, seed=0):
@@ -301,6 +332,10 @@ def paint(model, materials, ao_strength=0.75, seed=0):
         light *= 1.0 + 0.10 * up
         edge = np.minimum(np.minimum(r["s"], 1 - r["s"]) * r["pw"], np.minimum(r["t"], 1 - r["t"]) * r["ph"])
         light *= np.where(edge < 1.0, 1.07, 1.0)
+        rough = getattr(materials[c.mat], "rough", 1.0) * getattr(model, "rough", 1.0)
+        if rough > 0:
+            rl = relief_light(r["P"], r["Ts"], r["Tt"], r["N"], rough, seed=getattr(model, "relief_seed", 0))
+            light = light * np.where(emis > 0, 1.0, rl)
         lit = np.clip(rgb * light[:, None], 0, 1)
         lit = np.where(emis[:, None] > 0, np.maximum(lit, rgb * emis[:, None]), lit)
         x, y = r["px"]

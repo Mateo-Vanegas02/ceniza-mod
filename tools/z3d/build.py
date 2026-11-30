@@ -1,7 +1,10 @@
 import sys, os, math, re
 import numpy as np
 from PIL import Image
-import engine, models
+import engine, models, mutations
+
+CATALOG = dict(models.ALL)
+CATALOG.update(mutations.ALL)
 
 
 def jf(v):
@@ -60,8 +63,8 @@ public final class DivisionModelLayers {
 
 def build(name, out_dir="/tmp/z3d", previews=True):
     os.makedirs(out_dir, exist_ok=True)
-    m = models.ALL[name]()
-    if name != "winged":
+    m = CATALOG[name]()
+    if name not in ("winged", "harpy"):
         m.ground()
     W, H = m.pack()
     tex, glow, occ = engine.paint(m, m.mats, seed=3)
@@ -86,7 +89,7 @@ if __name__ == "__main__":
         java_out, tex_out = args[1], args[2]
         os.makedirs(tex_out, exist_ok=True)
         layers = []
-        for n in models.ALL:
+        for n in CATALOG:
             m, tex, glow = build(n, tex_out, previews=False)
             layers.append(java_layer(m))
         open(java_out, "w").write(HEADER + "\n\n".join(layers) + "\n}\n")

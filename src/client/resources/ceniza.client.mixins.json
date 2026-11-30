@@ -7,7 +7,11 @@
 		"AbstractClientPlayerGunMixin",
 		"ItemInHandRendererGunMixin",
 		"GuiGunMixin",
-		"MouseHandlerGunMixin"
+		"MouseHandlerGunMixin",
+		"GameRendererAccessor",
+		"LightTextureOpticMixin",
+		"LevelRendererOpticMixin",
+		"LivingEntityRendererOpticMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

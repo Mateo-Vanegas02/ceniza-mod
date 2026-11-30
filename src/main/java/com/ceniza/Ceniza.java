@@ -2,7 +2,9 @@ package com.ceniza;
 
 import com.ceniza.entity.ModEntities;
 import com.ceniza.gun.ModGuns;
+import com.ceniza.manual.ModManual;
 import com.ceniza.station.ModStations;
+import com.ceniza.world.ModWorld;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.network.chat.Component;
@@ -21,6 +23,9 @@ public class Ceniza implements ModInitializer {
 		ModGuns.register();
 		ModStations.register();
 		ModItems.register();
+		ModManual.register();
+		ModWorld.register();
+		com.ceniza.skill.SkillSystem.register();
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
 			handler.player.sendSystemMessage(Component.literal("Ceniza activo. El Moho Ceniza se extiende... buena suerte."))
 		);

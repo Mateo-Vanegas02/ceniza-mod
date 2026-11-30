@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "com.ceniza.mixin",
 	"compatibilityLevel": "JAVA_21",
-	"mixins": [],
+	"mixins": [
+		"skill.LivingEntitySkillMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
