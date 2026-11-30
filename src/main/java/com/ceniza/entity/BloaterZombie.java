@@ -55,11 +55,16 @@ public class BloaterZombie extends DivisionZombie {
 
 	private void burst() {
 		this.level().explode(this, this.getX(), this.getY(), this.getZ(), 2.5F, Level.ExplosionInteraction.NONE);
-		this.spawnSporeCloud();
+		this.release();
 		this.discard();
 	}
 
-	private void spawnSporeCloud() {
+	/** Lo que suelta al reventar o morir. La Incubadora además suelta crías. */
+	protected void release() {
+		this.spawnSporeCloud();
+	}
+
+	protected void spawnSporeCloud() {
 		AreaEffectCloud cloud = new AreaEffectCloud(this.level(), this.getX(), this.getY(), this.getZ());
 		cloud.setRadius(3.0F);
 		cloud.setRadiusOnUse(-0.3F);
@@ -76,7 +81,7 @@ public class BloaterZombie extends DivisionZombie {
 	public void die(DamageSource source) {
 		super.die(source);
 		if (!this.level().isClientSide()) {
-			this.spawnSporeCloud();
+			this.release();
 		}
 	}
 

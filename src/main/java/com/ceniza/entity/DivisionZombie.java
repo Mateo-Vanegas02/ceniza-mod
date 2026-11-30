@@ -75,6 +75,16 @@ public abstract class DivisionZombie extends Zombie {
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
 	}
 
+	/** Tono de voz: las mutaciones suenan más graves que su base. */
+	protected float pitchFactor() {
+		return 1.0F;
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return super.getVoicePitch() * this.pitchFactor();
+	}
+
 	@Override
 	protected int getBaseExperienceReward() {
 		return this.experience();

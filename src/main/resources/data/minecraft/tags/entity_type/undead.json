@@ -9,6 +9,15 @@
     "ceniza:winged",
     "ceniza:spitter",
     "ceniza:screamer",
-    "ceniza:stalker"
+    "ceniza:stalker",
+    "ceniza:infested",
+    "ceniza:flayed",
+    "ceniza:colossus",
+    "ceniza:brood",
+    "ceniza:centipede",
+    "ceniza:harpy",
+    "ceniza:vomiter",
+    "ceniza:banshee",
+    "ceniza:alpha_stalker"
   ]
 }

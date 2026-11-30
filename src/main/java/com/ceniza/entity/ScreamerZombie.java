@@ -49,16 +49,29 @@ public class ScreamerZombie extends DivisionZombie {
 			return;
 		}
 		LivingEntity target = this.getTarget();
-		if (target != null && target.isAlive() && this.distanceToSqr(target) < 24 * 24 && this.hasLineOfSight(target)) {
+		if (target != null && target.isAlive() && this.distanceToSqr(target) < (this.screamRadius() + 4) * (this.screamRadius() + 4) && this.hasLineOfSight(target)) {
 			this.scream(target);
 		}
 	}
 
+	/** Alcance del chillido sobre jugadores (bloques). */
+	protected double screamRadius() {
+		return 20.0;
+	}
+
+	protected int screamCooldown() {
+		return 240 + this.random.nextInt(100);
+	}
+
+	/** Efecto extra del chillido en cada jugador alcanzado. */
+	protected void onScreamed(Player player) {
+	}
+
 	private void scream(LivingEntity target) {
-		this.cooldown = 240 + this.random.nextInt(100);
+		this.cooldown = this.screamCooldown();
 		this.playSound(ZombieSounds.SCREAMER_SCREAM, 4.0F, 0.9F + this.random.nextFloat() * 0.15F);
 		this.level().broadcastEntityEvent(this, SCREAM_EVENT);
-		for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(20.0))) {
+		for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(this.screamRadius()))) {
 			if (player.isCreative() || player.isSpectator()) {
 				continue;
 			}
@@ -66,6 +79,7 @@ public class ScreamerZombie extends DivisionZombie {
 			if (player.distanceToSqr(this) < 10 * 10) {
 				player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3), this);
 			}
+			this.onScreamed(player);
 		}
 		for (Monster monster : this.level().getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(28.0), m -> m != this && m.isAlive())) {
 			monster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), this);
