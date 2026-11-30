@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "minecraft:rotten_flesh"
+  }
+ ],
+ "result": {
+  "id": "ceniza:field_manual",
+  "count": 1
+ }
+}

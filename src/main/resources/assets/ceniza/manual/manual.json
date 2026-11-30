@@ -1,0 +1,734 @@
+{
+  "_info": "Textos del manual de Ceniza. Formato de cada línea: '# Título', '- viñeta', '@items id id', '' = espacio, {key:key.ceniza.reload} = tecla. Los números salen del código.",
+  "guides": [
+    {
+      "category": "start",
+      "id": "welcome",
+      "title": "Bienvenido a Ceniza",
+      "subtitle": "Lee esto primero",
+      "icon": "ceniza:field_manual",
+      "group": "",
+      "text": [
+        "El Moho Ceniza ha infectado a los muertos. Cada noche salen nuevas divisiones de zombis, algunas mutadas, y el zombi normal ya no existe.",
+        "Este manual reúne todo lo que necesitas: armas, munición, accesorios, piezas, mesas de trabajo, zombis y cómo funcionan las mecánicas.",
+        "# Cómo usar el manual",
+        "- Pestañas de arriba: categorías. Pasa el ratón por encima para ver su nombre.",
+        "- Escribe en el buscador (o pulsa Ctrl+F) para buscar en todo el manual, sin importar tildes.",
+        "- Los objetos con marco dorado se pueden pulsar: te llevan a su página. El botón ◀ (o Retroceso) vuelve atrás.",
+        "- Con un arma, munición o accesorio en la mano, pulsa {key:key.ceniza.manual} y se abre directamente en su página.",
+        "- La rueda del ratón desplaza la lista y la página; Re Pág / Av Pág saltan páginas.",
+        "",
+        "§7Todos los números (daño, cadencia, recetas, vida de los zombis...) se leen del propio mod, así que siempre están al día."
+      ]
+    },
+    {
+      "category": "start",
+      "id": "controls",
+      "title": "Controles",
+      "subtitle": "",
+      "icon": "ceniza:service_pistol",
+      "group": "",
+      "text": [
+        "# Armas",
+        "- {key:key.attack}: disparar. Mantén pulsado en armas automáticas.",
+        "- {key:key.use} (mantener): apuntar. Con el arco tensa; con la ballesta la monta.",
+        "- {key:key.ceniza.reload}: recargar desde tu inventario. Si el arma está encasquillada, la despeja.",
+        "- {key:key.ceniza.fire_mode}: cambiar modo de fuego (tiro a tiro, ráfaga, automático) si el arma los tiene.",
+        "- {key:key.ceniza.maintain}: mantenimiento rápido con un kit en el inventario.",
+        "- {key:key.sneak}: agacharte mejora la precisión un 30 % y activa el bípode.",
+        "- {key:key.ceniza.laser}: encender o apagar el láser o el iluminador IR.",
+        "- {key:key.ceniza.optic_mode}: cambiar la retícula de la mira. Con Mayús + {key:key.ceniza.optic_mode} cambias el color o la paleta (térmica y visión nocturna).",
+        "# Especialidades",
+        "- {key:key.ceniza.skills}: abrir tu árbol de especialidades (también con el comando /especialidades).",
+        "# Manual",
+        "- {key:key.ceniza.manual}: abrir o cerrar este manual.",
+        "",
+        "§7Puedes cambiar todas las teclas en Opciones → Controles → Ceniza."
+      ]
+    },
+    {
+      "category": "start",
+      "id": "first_night",
+      "title": "Tu primera noche",
+      "subtitle": "",
+      "icon": "minecraft:red_bed",
+      "group": "",
+      "text": [
+        "Los zombis aparecen SOLO de noche y arden al amanecer. El día es para saquear y fabricar; la noche, para resistir.",
+        "# Plan recomendado",
+        "- Día 1: refugio con puerta, luz y cama. Busca hierro, carbón, cuerda y madera.",
+        "- Fabrica tubos de hierro y un mecanismo simple en la mesa de trabajo: con ellos haces armas improvisadas (pistola de tubo, escopeta de tubo, subfusil de tubo, pistola de clavos).",
+        "- Monta un torno metálico y una prensa de recarga en cuanto puedas: con ellos fabricas piezas y munición.",
+        "- Saquea aldeas, minas y naufragios: dan munición, piezas, kits y a veces armas civiles.",
+        "- Las armas militares y los mejores accesorios están en puestos de saqueadores, mansiones, fortalezas y ciudades antiguas.",
+        "# Consejos",
+        "- Cada disparo hace ruido y atrae a los zombis del radio aunque no te vean. Un silenciador cambia la noche.",
+        "- Apunta a la cabeza: hace el doble de daño (×1,5 con escopetas).",
+        "- Cuidado con los Chillones: su grito te ciega y enfurece a todos los monstruos cercanos.",
+        "@items ceniza:iron_pipe ceniza:simple_mechanism ceniza:pipe_pistol ceniza:pipe_shotgun ceniza:lathe ceniza:reloading_press"
+      ]
+    },
+    {
+      "category": "start",
+      "id": "progression",
+      "title": "Cómo conseguir armas",
+      "subtitle": "",
+      "icon": "ceniza:gunsmith_bench",
+      "group": "",
+      "text": [
+        "Hay cuatro niveles de armas: §fImprovisadas§r, §aCiviles§r, §eMilitares§r y §dEspeciales§r.",
+        "# 1. Improvisadas",
+        "Se hacen en la mesa de trabajo normal con tubos, mecanismos simples, madera y cuerda. Son baratas, poco precisas y se desgastan rápido.",
+        "# 2. Piezas en el torno",
+        "El torno metálico convierte hierro y carbón en armazones, cajones de mecanismos, cañones, cerrojos, muelles, cargadores...",
+        "# 3. Montaje en el banco de armero",
+        "Con las piezas adecuadas el banco de armero monta armas completas y accesorios. También monta y desmonta accesorios, repara armas y las despieza.",
+        "# 4. Munición en la prensa",
+        "La prensa de recarga fabrica cebadores, pólvora refinada y todos los calibres a partir de vainas.",
+        "# Botín",
+        "- Cofres civiles: aldeas, minas abandonadas, mazmorras, naufragios, templos, iglús, portales en ruinas.",
+        "- Cofres militares: puestos de saqueadores, mansiones, fortalezas, bastiones, ciudades antiguas, End y tesoros.",
+        "@items ceniza:lathe ceniza:gunsmith_bench ceniza:reloading_press"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "accuracy",
+      "title": "Precisión y dispersión",
+      "subtitle": "",
+      "icon": "ceniza:red_dot",
+      "group": "",
+      "text": [
+        "Cada bala sale con un pequeño desvío aleatorio (dispersión). Cuanta menos dispersión, más precisa.",
+        "# Qué la empeora o mejora",
+        "- Apuntar ({key:key.use}) la reduce muchísimo frente a disparar desde la cadera.",
+        "- Agachado: ×0,7. En el aire: ×2. Corriendo: ×1,5.",
+        "- Disparar seguido acumula dispersión extra que se disipa al dejar de disparar. Dispara en ráfagas cortas.",
+        "- Las armas que necesitan apoyo (ametralladora pesada) tienen ×4 de dispersión si no estás agachado.",
+        "- Miras, láser, culatas y el choke de escopeta la reducen. Un arma desgastada la aumenta.",
+        "# Daño a distancia",
+        "Las balas hacen daño completo hasta la mitad del alcance del arma; desde ahí bajan poco a poco hasta el 50 % en el alcance máximo.",
+        "# Tiro a la cabeza",
+        "Daño ×2 (escopetas ×1,5; explosivos sin bonus). Verás un marcador distinto al acertar.",
+        "§7Los disparos rompen el cristal."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "recoil",
+      "title": "Retroceso",
+      "subtitle": "",
+      "icon": "ceniza:compensator",
+      "group": "",
+      "text": [
+        "Al disparar, el cañón sube (retroceso vertical) y se desvía a los lados (retroceso horizontal). Tu cámara se mueve: tienes que corregir con el ratón.",
+        "- Las armas grandes y los calibres potentes retroceden más.",
+        "- Compensador: −28 % vertical. Apagallamas y empuñadura inclinada: menos lateral. Empuñadura vertical: −20 % vertical.",
+        "- Culata acolchada: −15 % en todo. Bípode: −55 % estando agachado.",
+        "- Un arma por debajo del 50 % de estado retrocede hasta un 30-50 % más.",
+        "@items ceniza:compensator ceniza:flash_hider ceniza:vertical_grip ceniza:angled_grip ceniza:padded_stock ceniza:bipod"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "condition",
+      "title": "Estado y mantenimiento",
+      "subtitle": "",
+      "icon": "ceniza:cleaning_kit",
+      "group": "",
+      "text": [
+        "Cada arma tiene un estado de 0 a 100 % que baja con cada disparo. La «vida útil» de cada arma dice cuántos disparos aguanta de 100 % a 0 %.",
+        "# Efectos del desgaste",
+        "- Por encima del 50 % no se nota nada.",
+        "- Por debajo del 50 % empeora poco a poco: hasta −40 % de daño, −25 % de alcance, el doble o el triple de dispersión, más retroceso y recargas más lentas.",
+        "- Por debajo del 50 % puede encasquillarse (hasta un 6 % de probabilidad por disparo).",
+        "- Al 0 % el arma queda inservible hasta que la repares.",
+        "# Reparar",
+        "- Kit de mantenimiento + {key:key.ceniza.maintain} con el arma en la mano: +35 % de estado y quita el encasquillado. Gasta 1 uso del kit (tiene 6).",
+        "- Banco de armero con el arma y un kit: la deja al 100 %. Gasta 2 usos.",
+        "@items ceniza:cleaning_kit ceniza:gunsmith_bench"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "jams",
+      "title": "Encasquillamientos",
+      "subtitle": "",
+      "icon": "ceniza:bolt",
+      "group": "",
+      "text": [
+        "Un arma gastada (menos del 50 %) puede encasquillarse al disparar. Oirás un chasquido y verás el aviso.",
+        "- Pulsa {key:key.ceniza.reload} para despejarla (tirón del cerrojo).",
+        "- Haz mantenimiento para que deje de pasar.",
+        "- El lanzallamas nunca se encasquilla."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "reload",
+      "title": "Recarga y munición",
+      "subtitle": "",
+      "icon": "ceniza:magazine",
+      "group": "",
+      "text": [
+        "Pulsa {key:key.ceniza.reload}: el arma toma la munición de tu inventario. Cada arma usa un calibre concreto: míralo en su página.",
+        "# Tipos de recarga",
+        "- Cargador: cambias el cargador entero. No puedes disparar hasta terminar.",
+        "- Cartucho a cartucho (escopetas de corredera, armas de palanca): metes las balas de una en una. Disparar corta la recarga.",
+        "- Basculante y tambor: abres, cargas y cierras.",
+        "- Tiro único: un disparo por recarga (armas de tubo, lanzacohetes, arpón...).",
+        "- Cargadores ampliados y de tambor dan más balas; el cargador rápido recarga un 32 % antes.",
+        "§7Si cambias de arma a mitad de recarga, se cancela. Si quitas un cargador ampliado, las balas sobrantes vuelven a ti."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "noise",
+      "title": "Ruido",
+      "subtitle": "",
+      "icon": "ceniza:suppressor",
+      "group": "",
+      "text": [
+        "Cada disparo tiene un radio de ruido (en bloques). Todos los zombis dentro de ese radio van hacia ti aunque no te vean.",
+        "- Una pistola .22 apenas se oye (12 bloques); un fusil antimaterial se oye a 80.",
+        "- El silenciador reduce el ruido un 65 % y quita el fogonazo.",
+        "- Las explosiones y las bengalas también atraen zombis... hacia donde caen. Úsalas como cebo.",
+        "- El arco y la ballesta son casi silenciosos.",
+        "@items ceniza:suppressor ceniza:flare_gun ceniza:compound_bow"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "scopes",
+      "title": "Miras y caída de bala",
+      "subtitle": "",
+      "icon": "ceniza:scope_4x",
+      "group": "",
+      "text": [
+        "Las balas tienen velocidad y caen con la gravedad: a mucha distancia tendrás que apuntar algo más alto.",
+        "- Cada arma tiene una distancia de puesta a cero: a esa distancia la bala da justo en el centro de la mira (25 bloques pistolas, 50 fusiles, 100 francotiradores).",
+        "- Los visores de 4x y 8x muestran marcas de caída para disparar más lejos.",
+        "- Punto rojo y holográfica: sin aumento, apuntas más rápido y preciso.",
+        "- Algunas armas traen la mira integrada: bullpup y lanzacohetes 2x; tirador y rifle de caza 4x; .338 y antimaterial 8x. Esas no admiten otra óptica.",
+        "- El ACOG 4x es un visor compacto. La mira de visión nocturna aclara la oscuridad y la térmica resalta a los seres vivos en colores; con Mayús + {key:key.ceniza.optic_mode} cambias su paleta.",
+        "- El láser verde y el PEQ IR van en el riel lateral: el láser mejora el tiro desde la cadera y el IR solo se ve con visión nocturna.",
+        "@items ceniza:red_dot ceniza:holo_sight ceniza:acog_4x ceniza:scope_4x ceniza:scope_8x ceniza:nv_scope ceniza:thermal_scope ceniza:laser_green ceniza:peq_ir"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "attachments_how",
+      "title": "Montar accesorios",
+      "subtitle": "",
+      "icon": "ceniza:gunsmith_bench",
+      "group": "",
+      "text": [
+        "Los accesorios se montan en el banco de armero: pon el arma y los accesorios en los huecos y recoge el resultado.",
+        "- Cada arma tiene ranuras: mira, bocacha, bajo cañón, cargador y culata. Solo cabe uno por ranura.",
+        "- No todos los accesorios valen para todas las clases: su página dice cuáles.",
+        "- Un arma sola (sin accesorios) en el banco: si tiene accesorios, los desmonta; si no, la despieza en parte de sus piezas.",
+        "- Arma + kit de mantenimiento: reparación completa.",
+        "Los accesorios montados se ven en el modelo del arma."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "bows",
+      "title": "Arco y ballesta",
+      "subtitle": "",
+      "icon": "ceniza:compound_bow",
+      "group": "",
+      "text": [
+        "- Arco compuesto: mantén {key:key.use} para tensar y suelta para disparar. Cuanto más tensado, más fuerte. Usa flechas normales.",
+        "- Ballesta de repetición: mantén {key:key.use} para montarla y luego {key:key.attack} dispara. Lleva un cargador de 5 virotes.",
+        "- Son casi silenciosas: perfectas para no despertar a la horda.",
+        "@items ceniza:compound_bow ceniza:repeating_crossbow ceniza:crossbow_bolt minecraft:arrow"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "explosives",
+      "title": "Explosivos y fuego",
+      "subtitle": "",
+      "icon": "ceniza:grenade_launcher",
+      "group": "",
+      "text": [
+        "- Lanzagranadas y lanzacohetes hacen daño en área. Rompen bloques solo si la regla mobGriefing está activada.",
+        "- El lanzacohetes tiene chorro trasero: no lo dispares con una pared detrás.",
+        "- El lanzallamas lanza un cono de unos 8 bloques que incendia a los zombis y a veces el suelo. Gasta combustible a gran velocidad.",
+        "- Las explosiones atraen a los zombis hacia el punto de impacto.",
+        "@items ceniza:grenade_launcher ceniza:rocket_launcher ceniza:flamethrower"
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "heavy",
+      "title": "Armas pesadas",
+      "subtitle": "",
+      "icon": "ceniza:minigun",
+      "group": "",
+      "text": [
+        "Las ametralladoras, el antimaterial, el lanzacohetes y el lanzallamas son pesados: te ralentizan un 15 % (30 % la ametralladora pesada y la rotativa).",
+        "- La ametralladora pesada .50 necesita que estés agachado para ser precisa.",
+        "- La rotativa tarda un momento en girar los cañones antes de empezar a disparar.",
+        "- El bípode reduce mucho el retroceso estando agachado."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "effects",
+      "title": "Efectos de los zombis",
+      "subtitle": "",
+      "icon": "minecraft:potion",
+      "group": "",
+      "text": [
+        "Cada división deja un efecto distinto al golpearte. La duración depende de la dificultad (fácil ×0,6, difícil ×1,5).",
+        "- §cSangrado§r (Acechador): pierdes medio corazón cada pocos segundos, atraviesa la armadura y se acumula con cada zarpazo hasta nivel III.",
+        "- Hambre, debilidad, lentitud, náusea, veneno, marchitamiento, ceguera, oscuridad y levitación según el zombi.",
+        "- La leche quita los efectos.",
+        "§7Mira la página de cada zombi para saber qué te hace."
+      ]
+    },
+    {
+      "category": "skills",
+      "id": "skills_how",
+      "title": "Cómo funcionan las especialidades",
+      "subtitle": "Léelo antes de gastar puntos",
+      "icon": "minecraft:experience_bottle",
+      "group": "",
+      "text": [
+        "Al matar zombis y sobrevivir ganas experiencia de especialidad. Cada nivel te da puntos para comprar nodos de la rama.",
+        "- Hay 6 ramas: Balística, Ingeniería, Genética, Explosivos, Medicina y Supervivencia, con niveles del 0 al 10.",
+        "- Solo 2 ramas pueden pasar del nivel 5: elige bien tu especialidad.",
+        "- Al empezar eliges una profesión, que te deja su rama en nivel 2.",
+        "- Cada rama tiene nodos de Aprendiz, Oficial y Maestro. De Maestro solo puedes tener uno por rama.",
+        "- Algunas recetas de las mesas piden cierto nivel en una rama; la página de cada objeto te lo indica.",
+        "",
+        "§7Abre el árbol con {key:key.ceniza.skills} o con /especialidades."
+      ]
+    },
+    {
+      "category": "mechanics",
+      "id": "infection",
+      "title": "Infección por mordedura",
+      "subtitle": "Lenta, pero curable",
+      "icon": "minecraft:rotten_flesh",
+      "group": "",
+      "text": [
+        "Cada mordisco de zombi tiene un 8 % de probabilidad de contagiarte el Moho Ceniza.",
+        "- La infección avanza muy despacio: tarda unos 7 días del juego en completarse.",
+        "- Pasa por etapas al 25 %, 50 %, 75 % y 100 %, y los síntomas empeoran en cada una.",
+        "# Cómo curarte",
+        "- Antibióticos: la cura normal.",
+        "- Manzana dorada encantada: cura del todo.",
+        "- Manzana dorada: reduce la infección un 20 % cada una.",
+        "- Un jugador Virólogo cerca te ayuda a curarte.",
+        "- Morir también elimina la infección (pero pierdes experiencia).",
+        "@items minecraft:enchanted_golden_apple minecraft:golden_apple"
+      ]
+    }
+  ],
+  "zombies_intro": {
+    "text": [
+      "Los infectados del Moho Ceniza han sustituido por completo al zombi normal. Hay divisiones comunes y mutaciones más peligrosas.",
+      "- Todos aparecen solo de noche en el Mundo Superior y arden con el sol.",
+      "- Cada zombi base tiene su §6mutación§r: más grande, más dura, con una habilidad nueva y mejor botín.",
+      "- §4La plaga avanza§r: al principio no hay mutaciones. Con los días del servidor (y tu nivel) sube la §camenaza§r de 0 a 5 y van apareciendo, cada una en sus biomas. Escribe §e/plaga§r para ver la amenaza actual y qué falta.",
+      "- Cada uno te deja un efecto distinto al golpearte.",
+      "- Dan más experiencia y mejor botín cuanto más duros son: munición, piezas y, raramente, accesorios.",
+      "- Los disparos hacen ruido y atraen a los que estén cerca.",
+      "§7Elige un zombi en la lista para ver sus datos."
+    ]
+  },
+  "zombies": {
+    "walker": {
+      "name": "Zombi errante",
+      "group": "Comunes",
+      "subtitle": "El infectado común",
+      "xp": "6",
+      "text": [
+        "El más común. Lento, pero aguanta más que un zombi normal y suele ir en grupos de 2 a 5. El Moho Ceniza le está comiendo la cara."
+      ],
+      "hit": [
+        "- Te contagia: §eHambre§r durante 10 s."
+      ],
+      "tips": [
+        "- Cualquier arma vale. Apunta a la cabeza para ahorrar balas.",
+        "- Puede romper puertas en dificultad difícil."
+      ],
+      "rarity": "El más frecuente de todos."
+    },
+    "runner": {
+      "name": "Corredor",
+      "group": "Comunes",
+      "subtitle": "Rápido y frágil",
+      "xp": "7",
+      "text": [
+        "Flaco, encorvado y de brazos largos. Corre mucho más que tú andando, pero tiene poca vida."
+      ],
+      "hit": [
+        "- Zarpazo que §eDebilita§r durante 6 s."
+      ],
+      "tips": [
+        "- No intentes huir a pie: plántate y dispara.",
+        "- Escopetas y subfusiles son ideales."
+      ],
+      "rarity": "Muy frecuente, en grupos de 2 a 4."
+    },
+    "crawler": {
+      "name": "Reptante",
+      "group": "Comunes",
+      "subtitle": "Medio cuerpo entre la hierba",
+      "xp": "5",
+      "text": [
+        "Se arrastra pegado al suelo y es difícil de ver en la hierba alta."
+      ],
+      "hit": [
+        "- Te agarra de los tobillos: §eLentitud III§r durante 4 s."
+      ],
+      "tips": [
+        "- Mira al suelo cuando oigas arrastrarse algo.",
+        "- Si te agarra, el resto de la horda te alcanza: elimínalo primero."
+      ],
+      "rarity": "Frecuente."
+    },
+    "bloater": {
+      "name": "Hinchado",
+      "group": "Comunes",
+      "subtitle": "Una barriga de esporas",
+      "xp": "12",
+      "text": [
+        "Lleva la barriga llena de esporas de Moho Ceniza. Si se te acerca a menos de 2,5 bloques se infla y revienta en 1,5 s (no rompe bloques)."
+      ],
+      "hit": [
+        "- Golpe: §eVeneno§r 5 s.",
+        "- Al reventar o al morir deja una nube de esporas: §eVeneno§r y §eNáusea§r."
+      ],
+      "tips": [
+        "- Mátalo de lejos. Nunca a cuerpo a cuerpo.",
+        "- Si empieza a hincharse (sonido de creeper grave), aléjate.",
+        "- Su nube también daña a los demás... úsala a tu favor."
+      ],
+      "rarity": "Poco frecuente."
+    },
+    "brute": {
+      "name": "Bruto",
+      "group": "Comunes",
+      "subtitle": "El jefe de la noche",
+      "xp": "35",
+      "text": [
+        "Una mole enorme con brazos de gorila. Lento, con armadura natural y casi imposible de empujar. Sube bloques de un salto."
+      ],
+      "hit": [
+        "- Te lanza por los aires.",
+        "- §eNáusea§r 6 s y §eLentitud III§r 2 s."
+      ],
+      "tips": [
+        "- Calibres potentes: escopeta a bocajarro, .44, .50, fusiles de batalla, explosivos.",
+        "- No luches pegado a un precipicio.",
+        "- Su botín es el mejor de todos los zombis."
+      ],
+      "rarity": "El más raro: suele ir solo."
+    },
+    "winged": {
+      "name": "Alado",
+      "group": "Comunes",
+      "subtitle": "Membranas entre los brazos",
+      "xp": "10",
+      "text": [
+        "El Moho Ceniza le hizo brotar alas. Vuela, te persigue desde arriba y no recibe daño por caída."
+      ],
+      "hit": [
+        "- Te agarra y te sube: §eLevitación§r casi 2 s... y luego caes."
+      ],
+      "tips": [
+        "- Ten un techo encima cuando oigas aleteos.",
+        "- Subfusiles, escopetas o el láser para disparar desde la cadera.",
+        "- Un cubo de agua o un bloque de paja salvan de la caída."
+      ],
+      "rarity": "Poco frecuente."
+    },
+    "spitter": {
+      "name": "Escupidor",
+      "group": "Comunes",
+      "subtitle": "Bilis a distancia",
+      "xp": "12",
+      "text": [
+        "Cuello estirado y un buche hinchado de bilis. Se queda a distancia (unos 14 bloques) y te escupe ácido."
+      ],
+      "hit": [
+        "- Escupitajo: §eMarchitamiento§r y §eHambre II§r.",
+        "- Si llega a tocarte: §eMarchitamiento§r 3 s."
+      ],
+      "tips": [
+        "- Muévete en zigzag y busca cobertura.",
+        "- Fusiles y carabinas: acaba con él antes de que se acerque la horda."
+      ],
+      "rarity": "Poco frecuente."
+    },
+    "screamer": {
+      "name": "Chillón",
+      "group": "Comunes",
+      "subtitle": "Su chillido llama a la horda",
+      "xp": "16",
+      "text": [
+        "La boca se le abrió hasta el pecho. Cuando te ve a menos de 24 bloques, chilla (y vuelve a hacerlo cada 12-17 s)."
+      ],
+      "hit": [
+        "- El chillido: §eOscuridad§r 8 s a todos los jugadores en 20 bloques y te paraliza un instante si estás a menos de 10.",
+        "- Enfurece a todos los monstruos en 28 bloques: §eVelocidad§r y §eFuerza§r 10 s, y van a por ti.",
+        "- Golpe: §eCeguera§r 3 s."
+      ],
+      "tips": [
+        "- Prioridad absoluta: mátalo antes de que te vea.",
+        "- Un francotirador con silenciador es la mejor respuesta.",
+        "- Rompe su línea de visión con paredes."
+      ],
+      "rarity": "Raro: siempre va solo."
+    },
+    "stalker": {
+      "name": "Acechador",
+      "group": "Comunes",
+      "subtitle": "A cuatro patas por las paredes",
+      "xp": "18",
+      "text": [
+        "Anda a cuatro patas con la columna rota hacia arriba. Trepa paredes, salta sobre ti y no se hace daño al caer desde poca altura."
+      ],
+      "hit": [
+        "- Te desgarra: §cSangrado§r 8 s que se acumula con cada zarpazo hasta nivel III. Atraviesa la armadura."
+      ],
+      "tips": [
+        "- Los muros no te protegen: trepa. Usa techos o vallas.",
+        "- Es rápido y bajo: escopeta o subfusil.",
+        "- Bebe leche si el sangrado sube a nivel III."
+      ],
+      "rarity": "Poco frecuente."
+    },
+    "infested": {
+      "name": "Infestado",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Errante",
+      "xp": "15",
+      "text": [
+        "El Moho Ceniza ya le gobierna el cuerpo: le salen setas que brillan de la espalda y la cabeza. Aguanta casi el doble que un errante y se regenera poco a poco."
+      ],
+      "hit": [
+        "- Te contagia: §eHambre§r 10 s y §eVeneno§r 4 s.",
+        "- Al morir revienta en una nube de esporas: §eVeneno§r y §eNáusea§r."
+      ],
+      "tips": [
+        "- No lo dejes respirar: si te alejas, se cura.",
+        "- Remátalo de lejos para no comerte la nube."
+      ],
+      "rarity": "Amenaza 1+ · bosques y taigas, de noche."
+    },
+    "flayed": {
+      "name": "Desollado",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Corredor",
+      "xp": "16",
+      "text": [
+        "Un corredor sin piel: todo músculo y hueso al aire. Es el zombi más rápido y salta sobre ti desde varios bloques."
+      ],
+      "hit": [
+        "- Zarpazo que §eDebilita§r 6 s y causa §cSangrado§r 6 s (se acumula hasta nivel II)."
+      ],
+      "tips": [
+        "- Tiene poca vida: un buen tiro lo para en seco.",
+        "- Escopeta o subfusil; no le des la espalda."
+      ],
+      "rarity": "Amenaza 1+ · llanuras, praderas y sabanas, de noche."
+    },
+    "centipede": {
+      "name": "Ciempiés",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Reptante",
+      "xp": "14",
+      "text": [
+        "Le brotaron dos pares más de brazos y una cola de vértebras con púas. Corre por el suelo y también por las paredes."
+      ],
+      "hit": [
+        "- Te agarra: §eLentitud III§r 4 s y §eVeneno§r 4 s."
+      ],
+      "tips": [
+        "- Los muros no te protegen: trepa.",
+        "- Bajo tierra sale también de día: cuidado al minar."
+      ],
+      "rarity": "Amenaza 1+ · montañas y cuevas de espeleotemas."
+    },
+    "vomiter": {
+      "name": "Vomitador",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Escupidor",
+      "xp": "26",
+      "text": [
+        "Buches de bilis por todo el cuerpo y venas que brillan en verde. En vez de un escupitajo, lanza tres en abanico."
+      ],
+      "hit": [
+        "- Cada escupitajo: daño, §eMarchitamiento§r y §eHambre§r.",
+        "- De cerca: §eMarchitamiento II§r 4 s."
+      ],
+      "tips": [
+        "- Muévete en lateral: el abanico cubre mucho pero se esquiva.",
+        "- Fusil o tirador desde lejos."
+      ],
+      "rarity": "Amenaza 2+ · pantanos y manglares, de noche."
+    },
+    "brood": {
+      "name": "Incubadora",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Hinchado",
+      "xp": "26",
+      "text": [
+        "Su barriga está llena de huevos que brillan. Igual que el Hinchado, se infla y revienta si te acercas."
+      ],
+      "hit": [
+        "- Golpe: §eVeneno§r 5 s.",
+        "- Al reventar o morir: nube de esporas y una camada de 2 a 3 §6Reptantes§r."
+      ],
+      "tips": [
+        "- Mátala de lejos y prepárate para la camada.",
+        "- Una escopeta limpia a las crías de un disparo."
+      ],
+      "rarity": "Amenaza 2+ · junglas y cuevas frondosas, de noche."
+    },
+    "banshee": {
+      "name": "Banshee",
+      "group": "Mutaciones",
+      "subtitle": "Mutación de hielo del Chillón",
+      "xp": "34",
+      "text": [
+        "Melena blanca, garganta que brilla y una mandíbula que le llega a la cintura. Deja caer escarcha. Su chillido llega más lejos, se repite más a menudo y congela."
+      ],
+      "hit": [
+        "- Chillido (28 bloques): §8Oscuridad§r, te paraliza de cerca, te §bcongela§r y enfurece a la horda.",
+        "- A menos de 14 bloques el chillido además hace daño y da §eNáusea§r 7 s.",
+        "- Golpe: §eCeguera§r 3 s y escarcha."
+      ],
+      "tips": [
+        "- Prioridad absoluta: mátala antes de que chille dos veces.",
+        "- Armadura de cuero o evitar la nieve en polvo ayuda contra el frío."
+      ],
+      "rarity": "Amenaza 2+ · biomas nevados, de noche."
+    },
+    "harpy": {
+      "name": "Arpía",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Alado",
+      "xp": "24",
+      "text": [
+        "Cuatro alas, cresta de hueso y garras en los pies. Vive en el Nether, inmune al fuego, y vuela más rápido y más alto que el Alado."
+      ],
+      "hit": [
+        "- Te sube por los aires: §eLevitación IV§r 3 s... y luego caes.",
+        "- Sus garras causan §cSangrado§r 6 s."
+      ],
+      "tips": [
+        "- En el Nether caer es morir: lleva bloques y no luches junto a la lava.",
+        "- Dispárale mientras baja en picado."
+      ],
+      "rarity": "Amenaza 3+ · solo en el Nether."
+    },
+    "alpha_stalker": {
+      "name": "Acechador alfa",
+      "group": "Mutaciones",
+      "subtitle": "Mutación del Acechador",
+      "xp": "40",
+      "text": [
+        "Placas de hueso, guadañas en los brazos y cinco ojos. Mientras te acecha de lejos es invisible: solo se le ven los ojos y las venas rojas."
+      ],
+      "hit": [
+        "- Desgarro: §cSangrado§r 10 s que se acumula hasta nivel IV.",
+        "- Se hace visible cuando está cerca o cuando le das."
+      ],
+      "tips": [
+        "- Si ves ojos rojos flotando en la oscuridad, dispara: el golpe lo revela.",
+        "- Trepa paredes como el Acechador."
+      ],
+      "rarity": "Amenaza 3+ · cualquier bioma, de noche."
+    },
+    "colossus": {
+      "name": "Coloso",
+      "group": "Mutaciones",
+      "subtitle": "Mutación de fuego del Bruto · jefe",
+      "xp": "80",
+      "text": [
+        "Más grande todavía, acorazado con placas de hueso y con lava por dentro. No le afecta el fuego ni la lava, pero el sol lo agrieta hasta matarlo."
+      ],
+      "hit": [
+        "- Golpe brutal: te lanza, te prende fuego, §eNáusea§r 6 s y §eLentitud III§r 2 s.",
+        "- Cada pocos segundos golpea el suelo: la onda daña, quema y lanza todo lo que esté a 6 bloques."
+      ],
+      "tips": [
+        "- Nunca lo enfrentes de cerca: la onda te alcanza aunque no te toque.",
+        "- Poción de resistencia al fuego, calibres pesados y explosivos. Su botín es el mejor del juego."
+      ],
+      "rarity": "Amenaza 4+ · desiertos, badlands y el Nether."
+    }
+  },
+  "stations": {
+    "lathe": [
+      "Mecaniza hierro, cobre y carbón para hacer las piezas de las armas: armazones, cajones de mecanismos, cañones, cerrojos, correderas, muelles, tambores, cargadores, tubos y vainas.",
+      "# Cómo se usa",
+      "- Elige una receta en la lista de la izquierda: los ingredientes que tengas se colocan solos.",
+      "- Recoge el resultado de la casilla de la derecha."
+    ],
+    "gunsmith_bench": [
+      "El corazón del taller. Aquí se montan las armas a partir de piezas y se fabrican los accesorios.",
+      "# Además",
+      "- Arma + accesorios: los monta.",
+      "- Arma sola con accesorios: los desmonta.",
+      "- Arma + kit de mantenimiento: estado al 100 % (2 usos del kit).",
+      "- Arma sola sin accesorios: la despieza y te devuelve parte de sus piezas."
+    ],
+    "reloading_press": [
+      "Fabrica la munición: cebadores, pólvora refinada y todos los calibres a partir de vainas del torno.",
+      "- Los calibres grandes necesitan más pólvora y metal pero dan menos unidades por receta."
+    ]
+  },
+  "weapons": {
+    "pipe_pistol": [
+      "Un tubo, un mecanismo y cuerda. Un solo disparo y precisión justa, pero salva tu primera noche."
+    ],
+    "pipe_shotgun": [
+      "Escopeta de un tiro hecha con tubos. A bocajarro tumba a casi cualquier cosa."
+    ],
+    "pipe_smg": [
+      "Subfusil casero: mucha cadencia, poca precisión y se gasta enseguida."
+    ],
+    "nail_gun": [
+      "Una clavadora modificada. Silenciosa y con munición barata (clavos)."
+    ],
+    "flare_gun": [
+      "No es para matar: la bengala ilumina y atrae a los zombis hacia donde cae."
+    ],
+    "minigun": [
+      "La rotativa. 2400 disparos por minuto y 500 balas por cinta. Te hará ir muy lento."
+    ],
+    "antimateriel_50": [
+      "El arma definitiva a larga distancia: atraviesa al Bruto. Mira de 8x integrada."
+    ]
+  },
+  "ammo": {
+    "fuel_canister": [
+      "Cada bidón rellena 100 cargas del lanzallamas."
+    ]
+  },
+  "attachments": {},
+  "parts": {
+    "cleaning_kit": [
+      "Repara armas. 6 usos. Se fabrica en la mesa de trabajo con cuerda, papel, pepita de hierro y carbón.",
+      "- Con el arma en la mano pulsa {key:key.ceniza.maintain}: +35 %.",
+      "- En el banco de armero junto al arma: 100 %."
+    ],
+    "casing": [
+      "Vaina vacía: la base de toda la munición."
+    ],
+    "iron_pipe": [
+      "El material de las armas improvisadas."
+    ],
+    "simple_mechanism": [
+      "Mecanismo de disparo rudimentario para armas improvisadas."
+    ]
+  }
+}
