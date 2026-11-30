@@ -22,6 +22,7 @@ public final class GunClient {
 		GunHud.register();
 		EntityRendererRegistry.register(ModGuns.PROJECTILE, ctx -> new ThrownItemRenderer<>(ctx, 1.25F, true));
 		WorldRenderEvents.START.register(ctx -> Recoil.frame());
+		LaserRenderer.register();
 		for (Station s : Station.values()) {
 			MenuScreens.register(ModStations.menuType(s), StationScreen::new);
 		}

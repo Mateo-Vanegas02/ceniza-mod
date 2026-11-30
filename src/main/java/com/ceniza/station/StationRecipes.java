@@ -110,6 +110,11 @@ public final class StationRecipes {
 		r(Station.GUNSMITH_BENCH, "ceniza:vertical_grip", 1, i("minecraft:iron_ingot", 1), i("minecraft:slime_ball", 1));
 		r(Station.GUNSMITH_BENCH, "ceniza:angled_grip", 1, i("minecraft:iron_ingot", 1), i("minecraft:slime_ball", 1), i("minecraft:iron_nugget", 2));
 		r(Station.GUNSMITH_BENCH, "ceniza:laser", 1, i("minecraft:redstone", 2), i("minecraft:glass_pane", 1), i("minecraft:iron_nugget", 3));
+		r(Station.GUNSMITH_BENCH, "ceniza:laser_green", 1, i("minecraft:redstone", 2), i("minecraft:emerald", 1), i("minecraft:glass_pane", 1), i("minecraft:iron_nugget", 3));
+		r(Station.GUNSMITH_BENCH, "ceniza:peq_ir", 1, i("minecraft:redstone", 3), i("minecraft:glowstone_dust", 2), i("minecraft:glass_pane", 1), i("minecraft:iron_ingot", 2));
+		r(Station.GUNSMITH_BENCH, "ceniza:acog_4x", 1, i("minecraft:spyglass", 1), i("minecraft:glowstone_dust", 1), i("minecraft:iron_ingot", 2));
+		r(Station.GUNSMITH_BENCH, "ceniza:nv_scope", 1, i("minecraft:spyglass", 1), i("minecraft:glowstone_dust", 4), i("minecraft:emerald", 1), i("minecraft:iron_ingot", 2));
+		r(Station.GUNSMITH_BENCH, "ceniza:thermal_scope", 1, i("minecraft:spyglass", 1), i("minecraft:magma_cream", 2), i("minecraft:redstone", 4), i("minecraft:gold_ingot", 1), i("minecraft:iron_ingot", 2));
 		r(Station.GUNSMITH_BENCH, "ceniza:bipod", 1, i("minecraft:iron_ingot", 2), i("minecraft:stick", 2));
 		r(Station.GUNSMITH_BENCH, "ceniza:extended_mag", 1, i("ceniza:magazine", 2), i("ceniza:spring", 1));
 		r(Station.GUNSMITH_BENCH, "ceniza:drum_mag", 1, i("ceniza:magazine", 3), i("ceniza:spring", 2), i("minecraft:iron_ingot", 1));

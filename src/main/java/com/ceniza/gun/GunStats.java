@@ -30,8 +30,15 @@ public final class GunStats {
 	public float wear;
 	/** Aumentos de la mira montada o integrada (0 = sin visor). */
 	public int scopeMagnification;
-	/** Mira de punto/holográfica montada: "red_dot", "holo_sight" o null. */
-	public String reflexSight;
+	/**
+	 * Tipo de óptica: "reflex", "holo" (sin pantalla completa), "acog", "scope", "nv", "thermal",
+	 * "ring" (1,5-2x del bullpup), "rpg" (PGO del lanzacohetes) o null si solo hay alza y punto.
+	 */
+	public String optic;
+	/** Puntero lateral: 0 nada, 1 rojo, 2 verde, 3 infrarrojo. */
+	public int laser;
+	/** El puntero está encendido. */
+	public boolean laserOn;
 
 	private GunStats(GunType type) {
 		this.type = type;
@@ -47,6 +54,26 @@ public final class GunStats {
 		reloadTicks = type.reloadTicks();
 	}
 
+	/** Balanceo de la mira (multiplicador del jugador; 1 sin jugador). */
+	public float aimSway = 1.0F;
+
+	/** Como {@link #of(ItemStack)} pero con los modificadores del jugador (PlayerGunModifiers). */
+	public static GunStats of(ItemStack stack, net.minecraft.world.entity.player.Player player) {
+		GunStats s = of(stack);
+		if (player == null || PlayerGunModifiers.REGISTRY.isEmpty()) {
+			return s;
+		}
+		float rec = PlayerGunModifiers.recoil(player);
+		s.recoilVertical *= rec;
+		s.recoilHorizontal *= rec;
+		float sp = PlayerGunModifiers.spread(player);
+		s.hipSpread *= sp;
+		s.aimSpread *= sp;
+		s.reloadTicks = Math.max(2, Math.round(s.reloadTicks * PlayerGunModifiers.reloadTime(player)));
+		s.aimSway = PlayerGunModifiers.aimSway(player);
+		return s;
+	}
+
 	public static GunStats of(ItemStack stack) {
 		GunItem gun = (GunItem) stack.getItem();
 		GunStats s = new GunStats(gun.type());
@@ -60,7 +87,8 @@ public final class GunStats {
 			s.attachments.add(a);
 			s.zoom = Math.min(s.zoom, a.zoom());
 			s.aimSpread *= a.aimSpread();
-			s.hipSpread *= a.spread();
+			// El láser solo ayuda encendido.
+			if (a.laser() == 0 || stack.getOrDefault(ModComponents.LASER_ON, Boolean.TRUE)) s.hipSpread *= a.spread();
 			s.aimSpeed *= a.aimSpeed();
 			s.recoilVertical *= a.recoilVertical();
 			s.recoilHorizontal *= a.recoilHorizontal();
@@ -75,20 +103,28 @@ public final class GunStats {
 			s.flash &= !a.hidesFlash() && !a.quiet();
 		}
 		if (s.type.nativeScope() > 0) {
+			int n = s.type.nativeScope();
 			s.scope = true;
-			s.scopeMagnification = s.type.nativeScope();
-			s.zoom = Math.min(s.zoom, s.type.nativeScope() >= 8 ? 0.14F : 0.3F);
-			s.aimSpread *= s.type.nativeScope() >= 8 ? 0.3F : 0.45F;
+			s.scopeMagnification = n;
+			s.optic = switch (s.type.id()) {
+				case "bullpup_556" -> "ring";
+				case "rocket_launcher" -> "rpg";
+				default -> "scope";
+			};
+			s.zoom = Math.min(s.zoom, zoomFor(n));
+			s.aimSpread *= n >= 8 ? 0.3F : n >= 4 ? 0.45F : 0.6F;
 		}
 		for (AttachmentType a : s.attachments) {
-			if (a.id().equals("scope_8x")) s.scopeMagnification = 8;
-			else if (a.id().equals("scope_4x")) s.scopeMagnification = 4;
-			else if (a.id().equals("red_dot") || a.id().equals("holo_sight")) s.reflexSight = a.id();
+			if (!a.optic().isEmpty()) {
+				s.optic = a.optic();
+				s.scopeMagnification = a.scope() ? a.magnification() : 0;
+			}
+			if (a.laser() > 0) s.laser = a.laser();
 		}
+		s.laserOn = s.laser > 0 && stack.getOrDefault(ModComponents.LASER_ON, Boolean.TRUE);
 		// Armas que traen de serie un punto rojo en el modelo.
-		if (s.reflexSight == null && s.scopeMagnification == 0
-			&& (s.type.id().equals("pdw_57") || s.type.id().equals("drum_grenade_launcher") || s.type.id().equals("bullpup_556"))) {
-			s.reflexSight = "red_dot";
+		if (s.optic == null && (s.type.id().equals("pdw_57") || s.type.id().equals("drum_grenade_launcher"))) {
+			s.optic = "reflex";
 		}
 		// Desgaste: hasta el 50 % no se nota; por debajo baja el daño, el alcance y sube la dispersión y el retroceso.
 		s.condition = GunItem.condition(stack);
@@ -109,5 +145,21 @@ public final class GunStats {
 		s.magazine = Math.max(1, Math.round(s.type.magazine() * magMult));
 		s.reloadTicks = Math.max(2, Math.round(s.type.reloadTicks() * reloadMult));
 		return s;
+	}
+
+	/** Factor de FOV para unos aumentos dados (1/aumentos aproximado, suavizado para Minecraft). */
+	public static float zoomFor(int magnification) {
+		return switch (magnification) {
+			case 0, 1 -> 0.85F;
+			case 2 -> 0.55F;
+			case 3 -> 0.4F;
+			case 4, 5, 6 -> 0.3F;
+			default -> 0.14F;
+		};
+	}
+
+	/** true si la óptica ocupa toda la pantalla al apuntar (visor con tubo). */
+	public boolean fullScope() {
+		return scope && optic != null && !optic.equals("reflex") && !optic.equals("holo");
 	}
 }

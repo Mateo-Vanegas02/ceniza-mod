@@ -23,10 +23,8 @@ import net.minecraft.world.item.ItemStack;
  * holográfica, contador de munición, estado del arma, barras de recarga/mantenimiento/tensado y marcador de impacto.
  */
 public final class GunHud {
-	private static final ResourceLocation SCOPE_4X = Ceniza.id("textures/gui/scope_4x.png");
-	private static final ResourceLocation SCOPE_8X = Ceniza.id("textures/gui/scope_8x.png");
-	private static final ResourceLocation RED_DOT = Ceniza.id("textures/gui/reticle_red_dot.png");
-	private static final ResourceLocation HOLO = Ceniza.id("textures/gui/reticle_holo.png");
+	private static final ResourceLocation FRAME = Ceniza.id("textures/gui/scope_frame.png");
+	private static final ResourceLocation NOISE = Ceniza.id("textures/gui/optic_noise.png");
 
 	private static int hitTicks;
 	private static int hitKind;
@@ -68,12 +66,15 @@ public final class GunHud {
 
 		if (GunAnimations.scoped(player, partial)) {
 			scope(g, mc, type, stats, w, h, ease);
-		} else if (stats.reflexSight != null && ease > 0.75F) {
+		} else if (stats.optic != null && !stats.fullScope() && ease > 0.75F) {
+			// Punto rojo / holográfica: la retícula flota sobre la escena, teñida del color elegido.
 			RenderSystem.enableBlend();
-			int size = stats.reflexSight.equals("red_dot") ? 24 : 40;
+			int size = stats.optic.equals("holo") ? 52 : 40;
 			float a = Mth.clamp((ease - 0.75F) * 4.0F, 0.0F, 1.0F);
-			g.setColor(1.0F, 1.0F, 1.0F, a);
-			g.blit(stats.reflexSight.equals("red_dot") ? RED_DOT : HOLO, w / 2 - size / 2, h / 2 - size / 2, size, size, 0, 0, 64, 64, 64, 64);
+			int tint = OpticState.tint(stats.optic);
+			int ox = Math.round(Recoil.swayX * 6.0F), oy = Math.round(Recoil.swayY * 6.0F);
+			g.setColor(((tint >> 16) & 255) / 255.0F, ((tint >> 8) & 255) / 255.0F, (tint & 255) / 255.0F, a);
+			g.blit(OpticState.texture(OpticState.reticle(stats.optic)), w / 2 - size / 2 + ox, h / 2 - size / 2 + oy, size, size, 0, 0, 256, 256, 256, 256);
 			g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 			RenderSystem.disableBlend();
 		}
@@ -103,6 +104,9 @@ public final class GunHud {
 		Component name = stack.getHoverName();
 		StringBuilder line = new StringBuilder(bow ? "ARCO" : GunItem.modeName(type, gun.fireMode(stack)));
 		if (stats.scopeMagnification > 0) line.append(" · ").append(stats.scopeMagnification).append("x");
+		if ("nv".equals(stats.optic)) line.append(" · NV");
+		if ("thermal".equals(stats.optic)) line.append(" · TERM");
+		if (stats.laser > 0) line.append(stats.laserOn ? (stats.laser == 3 ? " · IR" : " · LÁSER") : " · láser off");
 		for (AttachmentType a : stats.attachments) {
 			if (a.quiet()) line.append(" · SIL");
 		}
@@ -189,9 +193,33 @@ public final class GunHud {
 		g.fill(x0 + size, 0, w, h, 0xFF000000);
 		g.fill(x0, 0, x0 + size, y0, 0xFF000000);
 		g.fill(x0, y0 + size, x0 + size, h, 0xFF000000);
+		String optic = stats.optic == null ? "scope" : stats.optic;
+		String reticle = OpticState.reticle(optic);
+		int tint = OpticState.tint(optic);
+		boolean special = optic.equals("nv") || optic.equals("thermal");
 		RenderSystem.enableBlend();
-		g.blit(stats.scopeMagnification >= 8 ? SCOPE_8X : SCOPE_4X, x0, y0, size, size, 0, 0, 512, 512, 512, 512);
+		if (special) {
+			// grano del intensificador / del sensor: cambia cada fotograma
+			float nr = ((tint >> 16) & 255) / 255.0F, ng = ((tint >> 8) & 255) / 255.0F, nb = (tint & 255) / 255.0F;
+			g.setColor(optic.equals("thermal") ? 1.0F : nr, optic.equals("thermal") ? 1.0F : ng, optic.equals("thermal") ? 1.0F : nb, optic.equals("nv") ? 0.5F : 0.25F);
+			int u = (int) (Math.random() * 64), v = (int) (Math.random() * 64);
+			g.blit(NOISE, x0, y0, size, size, u, v, 64, 64, 128, 128);
+		}
+		g.setColor(((tint >> 16) & 255) / 255.0F, ((tint >> 8) & 255) / 255.0F, (tint & 255) / 255.0F, 1.0F);
+		g.blit(OpticState.texture(reticle), x0, y0, size, size, 0, 0, 512, 512, 512, 512);
+		g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+		g.blit(FRAME, x0, y0, size, size, 0, 0, 512, 512, 512, 512);
 		RenderSystem.disableBlend();
+		// Rótulo del modo, en la parte baja del tubo.
+		String label = OpticState.modeLabel(optic) + (stats.scopeMagnification > 0 ? " · " + stats.scopeMagnification + "x" : "");
+		g.pose().pushPose();
+		g.pose().translate(x0 + size / 2.0F - mc.font.width(label) * 0.375F, y0 + size * 0.86F, 0);
+		g.pose().scale(0.75F, 0.75F, 1.0F);
+		g.drawString(mc.font, label, 0, 0, special ? (tint | 0xFF000000) : 0xFFB8B8B8, true);
+		g.pose().popPose();
+		if (OpticReticles.HAS_BDC.contains(reticle)) {
+			return;
+		}
 		if (type.projectile() != GunType.Projectile.BULLET) {
 			return;
 		}
@@ -205,6 +233,7 @@ public final class GunHud {
 		int cx = w / 2 + ox;
 		int cy = h / 2 + oy;
 		int step = stats.range > 220 ? 100 : 50;
+		int markColor = special ? (tint | 0xFF000000) : 0xFF101010;
 		for (int d = step; d <= stats.range && d <= 500; d += step) {
 			if (d == zero) continue;
 			double t = d / v;
@@ -212,11 +241,11 @@ public final class GunHud {
 			int px = (int) Math.round(-Math.atan2(y, d) * ppr);
 			if (Math.abs(px) < 4 || Math.abs(px) > size * 0.42) continue;
 			int len = Math.max(3, 14 - d / 40);
-			g.fill(cx - len, cy + px, cx + len + 1, cy + px + 1, 0xFF101010);
+			g.fill(cx - len, cy + px, cx + len + 1, cy + px + 1, markColor);
 			g.pose().pushPose();
 			g.pose().translate(cx + len + 3, cy + px - 2, 0);
 			g.pose().scale(0.5F, 0.5F, 1.0F);
-			g.drawString(mc.font, Integer.toString(d), 0, 0, 0xFF101010, false);
+			g.drawString(mc.font, Integer.toString(d), 0, 0, markColor, false);
 			g.pose().popPose();
 		}
 	}

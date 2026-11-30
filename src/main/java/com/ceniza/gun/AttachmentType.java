@@ -25,7 +25,10 @@ public record AttachmentType(
 	boolean quiet,
 	boolean hidesFlash,
 	Set<String> classes,
-	String description
+	String description,
+	String optic,
+	int magnification,
+	int laser
 ) {
 	public static String slotName(int slot) {
 		return switch (slot) {
@@ -33,6 +36,7 @@ public record AttachmentType(
 			case GunType.SLOT_MUZZLE -> "muzzle";
 			case GunType.SLOT_UNDER -> "under";
 			case GunType.SLOT_MAG -> "mag";
+			case GunType.SLOT_SIDE -> "side";
 			default -> "stock";
 		};
 	}
@@ -43,6 +47,7 @@ public record AttachmentType(
 			case GunType.SLOT_MUZZLE -> "Bocacha";
 			case GunType.SLOT_UNDER -> "Bajo cañón";
 			case GunType.SLOT_MAG -> "Cargador";
+			case GunType.SLOT_SIDE -> "Lateral";
 			default -> "Culata";
 		};
 	}

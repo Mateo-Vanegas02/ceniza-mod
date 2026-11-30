@@ -25,6 +25,9 @@ import net.minecraft.world.phys.Vec3;
 public class GunProjectile extends ThrowableItemProjectile {
 	private static final EntityDataAccessor<Byte> KIND = SynchedEntityData.defineId(GunProjectile.class, EntityDataSerializers.BYTE);
 	private float damage = 4.0F;
+	/** Arma que lo disparó (solo servidor, para GunEvents.HIT). */
+	public GunType gunType;
+	public net.minecraft.world.phys.Vec3 origin;
 
 	public GunProjectile(EntityType<? extends GunProjectile> type, Level level) {
 		super(type, level);
@@ -95,7 +98,11 @@ public class GunProjectile extends ThrowableItemProjectile {
 		Entity target = hit.getEntity();
 		Entity owner = getOwner();
 		target.invulnerableTime = 0;
-		target.hurt(damageSources().thrown(this, owner), damage);
+		boolean hurt = target.hurt(damageSources().thrown(this, owner), damage);
+		if (hurt && owner instanceof net.minecraft.server.level.ServerPlayer sp && gunType != null) {
+			double dist = origin != null ? origin.distanceTo(hit.getLocation()) : sp.distanceTo(target);
+			GunEvents.HIT.invoker().onHit(sp, gunType, target, dist, false, damage, !target.isAlive());
+		}
 		if (kind() == GunType.Projectile.FLARE) {
 			target.igniteForSeconds(6.0F);
 		}

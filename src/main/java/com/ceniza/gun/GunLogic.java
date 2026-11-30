@@ -107,7 +107,7 @@ public final class GunLogic {
 		if (type.isDrawn() && type.projectile() == GunType.Projectile.ARROW) {
 			return; // el arco dispara al soltar el clic derecho
 		}
-		GunStats stats = GunStats.of(stack);
+		GunStats stats = GunStats.of(stack, player);
 		ServerLevel level = player.serverLevel();
 		long now = level.getGameTime();
 		UUID id = player.getUUID();
@@ -163,9 +163,9 @@ public final class GunLogic {
 		if (type.isDrawn()) {
 			stack.remove(ModComponents.COCKED);
 		}
-		GunItem.wear(stack, type, shots);
+		GunItem.wear(stack, type, shots, PlayerGunModifiers.wear(player));
 		// Por debajo del 50 % de estado el arma puede encasquillarse (hasta un 6 % por disparo).
-		if (stats.wear > 0 && type.projectile() != GunType.Projectile.FLAME && player.getRandom().nextFloat() < 0.06F * stats.wear) {
+		if (stats.wear > 0 && type.projectile() != GunType.Projectile.FLAME && player.getRandom().nextFloat() < 0.06F * stats.wear * PlayerGunModifiers.jamChance(player)) {
 			stack.set(ModComponents.JAMMED, true);
 			level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), ModSounds.JAM, SoundSource.PLAYERS, 1.0F, 0.6F);
 			player.displayClientMessage(Component.literal("¡Encasquillada! Pulsa R para despejarla"), true);
@@ -183,7 +183,7 @@ public final class GunLogic {
 		if (type.needsBrace() && !player.isCrouching()) spread *= 4.0F;
 		float bloom = BLOOM.getOrDefault(id, 0.0F);
 		spread += bloom * (aiming ? 0.5F : 1.0F);
-		float bloomAdd = 0.12F * type.recoilVertical() * (player.isCrouching() ? stats.braced : 1.0F);
+		float bloomAdd = 0.12F * type.recoilVertical() * PlayerGunModifiers.recoil(player) * (player.isCrouching() ? stats.braced : 1.0F);
 		BLOOM.put(id, Math.min(bloom + bloomAdd * shots, Math.max(1.5F, type.hipSpread() * 1.5F)));
 
 		Vec3 eye = player.getEyePosition();
@@ -218,6 +218,8 @@ public final class GunLogic {
 				GunProjectile p = new GunProjectile(level, player, type.projectile(), new ItemStack(type.ammo()), stats.damage);
 				p.setPos(muzzle.x, muzzle.y, muzzle.z);
 				p.shootFromRotation(player, pitch, yaw, 0.0F, speed, spread);
+				p.gunType = type;
+				p.origin = muzzle;
 				level.addFreshEntity(p);
 				if (type.projectile() == GunType.Projectile.ROCKET) {
 					// Chorro trasero del lanzacohetes.
@@ -262,6 +264,8 @@ public final class GunLogic {
 		DamageSource source = new DamageSource(
 			level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(BULLET), player, player);
 		Map<Entity, Float> damage = new LinkedHashMap<>();
+		Map<Entity, Double> hitDist = new java.util.HashMap<>();
+		java.util.Set<Entity> headHits = new java.util.HashSet<>();
 		boolean headshot = false;
 		double v = Math.max(4.0, type.velocity());
 		double g = GunType.BULLET_GRAVITY;
@@ -295,8 +299,10 @@ public final class GunLogic {
 					if (head) {
 						dmg *= type.headshotMultiplier();
 						headshot = true;
+						headHits.add(target);
 					}
 					damage.merge(target, dmg, Float::sum);
+					hitDist.merge(target, dist, Math::max);
 					level.sendParticles(head ? ParticleTypes.CRIT : BLOOD, hitPos.x, hitPos.y, hitPos.z, head ? 6 : 4, 0.08, 0.08, 0.08, 0.15);
 				} else if (blockHit.getType() == HitResult.Type.BLOCK) {
 					hitPos = segEnd;
@@ -325,6 +331,8 @@ public final class GunLogic {
 				target.setDeltaMovement(motion.add(push));
 				target.hurtMarked = true;
 				feedback = Math.max(feedback, !target.isAlive() ? 2 : headshot ? 1 : 0);
+				GunEvents.HIT.invoker().onHit(player, type, target, hitDist.getOrDefault(target, 0.0), headHits.contains(target),
+					entry.getValue(), !target.isAlive());
 			}
 		}
 		if (headshot) {
@@ -344,7 +352,7 @@ public final class GunLogic {
 	public static void fireBow(ServerPlayer player, ItemStack stack, float power) {
 		GunItem gun = (GunItem) stack.getItem();
 		GunType type = gun.type();
-		GunStats stats = GunStats.of(stack);
+		GunStats stats = GunStats.of(stack, player);
 		ServerLevel level = player.serverLevel();
 		boolean creative = player.getAbilities().instabuild;
 		if (!creative && takeAmmo(player, type.ammo(), 1) < 1) {
@@ -471,7 +479,7 @@ public final class GunLogic {
 			return;
 		}
 		GunType type = gun.type();
-		GunStats stats = GunStats.of(stack);
+		GunStats stats = GunStats.of(stack, player);
 		UUID id = player.getUUID();
 		if (RELOADS.containsKey(id) || MAINTAIN.containsKey(id) || player.getCooldowns().isOnCooldown(gun)) {
 			return;
@@ -607,6 +615,19 @@ public final class GunLogic {
 		}
 	}
 
+	public static void toggleLaser(ServerPlayer player) {
+		ItemStack stack = player.getMainHandItem();
+		if (!(stack.getItem() instanceof GunItem) || GunStats.of(stack).laser == 0) {
+			return;
+		}
+		stack.set(ModComponents.LASER_ON, !laserOn(stack));
+		player.playNotifySound(ModSounds.FIRE_MODE, SoundSource.PLAYERS, 0.5F, 1.6F);
+	}
+
+	public static boolean laserOn(ItemStack stack) {
+		return stack.getOrDefault(ModComponents.LASER_ON, Boolean.TRUE);
+	}
+
 	public static void toggleFireMode(ServerPlayer player) {
 		ItemStack stack = player.getMainHandItem();
 		if (!(stack.getItem() instanceof GunItem gun) || Integer.bitCount(gun.type().modes()) < 2) {
@@ -689,7 +710,7 @@ public final class GunLogic {
 				continue;
 			}
 			GunType type = task.gun.type();
-			GunStats stats = GunStats.of(stack);
+			GunStats stats = GunStats.of(stack, player);
 			int loaded = GunItem.loadedAmmo(stack);
 			if (type.reloadPerShell()) {
 				if (takeAmmo(player, type.ammo(), 1) == 1) {

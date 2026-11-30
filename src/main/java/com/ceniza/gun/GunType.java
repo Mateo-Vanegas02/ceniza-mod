@@ -51,7 +51,7 @@ public record GunType(
 	public static final float BULLET_GRAVITY = 0.06F;
 
 	public static final int SEMI = 1, AUTO = 2, BURST = 4;
-	public static final int SLOT_OPTIC = 1, SLOT_MUZZLE = 2, SLOT_UNDER = 4, SLOT_MAG = 8, SLOT_STOCK = 16;
+	public static final int SLOT_OPTIC = 1, SLOT_MUZZLE = 2, SLOT_UNDER = 4, SLOT_MAG = 8, SLOT_STOCK = 16, SLOT_SIDE = 32;
 
 	public enum ReloadKind { MAG, SHELL, BREAK, SINGLE, REVOLVER }
 

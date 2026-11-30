@@ -69,8 +69,14 @@ public class GunItem extends Item {
 
 	/** Desgasta el arma por los disparos hechos. */
 	public static void wear(ItemStack stack, GunType type, int shots) {
+		wear(stack, type, shots, 1.0F);
+	}
+
+	/** Desgaste con multiplicador del jugador (PlayerGunModifiers.wear). */
+	public static void wear(ItemStack stack, GunType type, int shots, float mult) {
 		int c = stack.getOrDefault(ModComponents.CONDITION, 10000);
-		int loss = Math.max(1, Math.round(10000.0F * shots / Math.max(1, type.lifeShots())));
+		float raw = 10000.0F * shots * Math.max(0.0F, mult) / Math.max(1, type.lifeShots());
+		int loss = mult <= 0.0F ? 0 : Math.max(1, Math.round(raw));
 		stack.set(ModComponents.CONDITION, Math.max(0, c - loss));
 	}
 
@@ -240,6 +246,16 @@ public class GunItem extends Item {
 		}
 		if (s.scopeMagnification > 0) {
 			tooltip.add(Component.literal("Mira " + s.scopeMagnification + "x · puesta a cero a " + type.zeroDistance() + " bloques").withStyle(ChatFormatting.AQUA));
+		}
+		if (s.optic != null) {
+			tooltip.add(Component.literal(switch (s.optic) {
+				case "nv" -> "N retícula · Mayús+N fósforo verde/blanco";
+				case "thermal" -> "N retícula · Mayús+N paleta térmica";
+				default -> "N cambia la retícula · Mayús+N su color";
+			}).withStyle(ChatFormatting.DARK_AQUA));
+		}
+		if (s.laser > 0) {
+			tooltip.add(Component.literal("K enciende/apaga el láser (" + (s.laserOn ? "encendido" : "apagado") + ")").withStyle(ChatFormatting.DARK_AQUA));
 		}
 		if (type.isDrawn()) {
 			tooltip.add(Component.literal(cocked(stack) ? "Armada: clic izq. dispara" : "Mantén clic der. para tensarla").withStyle(ChatFormatting.YELLOW));

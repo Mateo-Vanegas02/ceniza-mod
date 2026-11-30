@@ -58,6 +58,17 @@ public final class GunNetworking {
 		}
 	}
 
+	/** Enciende o apaga el puntero láser del arma en la mano (tecla L). */
+	public record LaserTogglePayload() implements CustomPacketPayload {
+		public static final Type<LaserTogglePayload> TYPE = new Type<>(Ceniza.id("laser_toggle"));
+		public static final StreamCodec<FriendlyByteBuf, LaserTogglePayload> CODEC = StreamCodec.unit(new LaserTogglePayload());
+
+		@Override
+		public Type<? extends CustomPacketPayload> type() {
+			return TYPE;
+		}
+	}
+
 	/** Servidor → cliente: el disparo ha acertado (0 cuerpo, 1 cabeza, 2 muerto). */
 	public record HitPayload(byte kind) implements CustomPacketPayload {
 		public static final Type<HitPayload> TYPE = new Type<>(Ceniza.id("hit"));
@@ -72,6 +83,9 @@ public final class GunNetworking {
 
 	public static void registerCommon() {
 		PayloadTypeRegistry.playC2S().register(MaintainPayload.TYPE, MaintainPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(LaserTogglePayload.TYPE, LaserTogglePayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(LaserTogglePayload.TYPE, (payload, context) ->
+			GunLogic.toggleLaser(context.player()));
 		PayloadTypeRegistry.playS2C().register(HitPayload.TYPE, HitPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(MaintainPayload.TYPE, (payload, context) ->
 			GunLogic.startMaintain(context.player()));

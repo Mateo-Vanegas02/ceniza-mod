@@ -78,11 +78,11 @@ public final class Recoil {
 		net.minecraft.world.item.ItemStack held = player.getMainHandItem();
 		if (held.getItem() instanceof com.ceniza.gun.GunItem && GunAnimations.scoped(player, 1.0F)) {
 			swayTime += dt;
-			GunStats s = GunStats.of(held);
+			GunStats s = GunStats.of(held, player);
 			float amp = 0.35F * (s.scopeMagnification >= 8 ? 1.0F : 0.6F);
 			if (player.isCrouching()) amp *= 0.35F * s.braced;
 			if (player.getDeltaMovement().horizontalDistanceSqr() > 0.001) amp *= 2.2F;
-			amp *= 1.0F + s.wear;
+			amp *= (1.0F + s.wear) * s.aimSway;
 			targetX = amp * (Mth.sin(swayTime * 1.1F) + 0.4F * Mth.sin(swayTime * 2.7F));
 			targetY = amp * 0.7F * (Mth.sin(swayTime * 1.6F + 1.3F) + 0.3F * Mth.sin(swayTime * 3.1F));
 		}

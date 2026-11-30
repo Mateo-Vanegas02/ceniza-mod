@@ -21,6 +21,8 @@ public final class ClientGunHandler {
 	public static KeyMapping RELOAD;
 	public static KeyMapping FIRE_MODE;
 	public static KeyMapping MAINTAIN;
+	public static KeyMapping LASER;
+	public static KeyMapping OPTIC;
 	/** Tick en que empezó el mantenimiento que se está animando (-1 = ninguno). */
 	static long maintainStart = -1;
 
@@ -40,6 +42,8 @@ public final class ClientGunHandler {
 		RELOAD = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.ceniza.reload", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY));
 		FIRE_MODE = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.ceniza.fire_mode", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CATEGORY));
 		MAINTAIN = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.ceniza.maintain", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY));
+		LASER = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.ceniza.laser", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY));
+		OPTIC = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.ceniza.optic_mode", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY));
 		ClientTickEvents.END_CLIENT_TICK.register(ClientGunHandler::tick);
 	}
 
@@ -52,6 +56,8 @@ public final class ClientGunHandler {
 		GunHud.tick();
 		LocalPlayer player = mc.player;
 		GunAnimations.tick(player);
+		// Fuera del renderizado: cargar o quitar el filtro de la nocturna / térmica.
+		OpticState.frame(1.0F);
 		if (player == null) {
 			return;
 		}
@@ -72,13 +78,30 @@ public final class ClientGunHandler {
 		}
 		lastStack = stack;
 		GunType type = gun.type();
-		GunStats stats = GunStats.of(stack);
+		GunStats stats = GunStats.of(stack, player);
 
 		while (RELOAD.consumeClick()) {
 			ClientPlayNetworking.send(new GunNetworking.ReloadPayload());
 		}
 		while (FIRE_MODE.consumeClick()) {
 			ClientPlayNetworking.send(new GunNetworking.FireModePayload());
+		}
+		while (LASER.consumeClick()) {
+			if (stats.laser > 0) {
+				ClientPlayNetworking.send(new GunNetworking.LaserTogglePayload());
+				player.displayClientMessage(net.minecraft.network.chat.Component.literal(stats.laserOn ? "Láser apagado" : "Láser encendido"), true);
+			} else {
+				player.displayClientMessage(net.minecraft.network.chat.Component.literal("Esta arma no lleva puntero (banco de armero, carril lateral)"), true);
+			}
+		}
+		while (OPTIC.consumeClick()) {
+			if (stats.optic == null) {
+				player.displayClientMessage(net.minecraft.network.chat.Component.literal("Esta arma no lleva óptica"), true);
+			} else if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+				OpticState.cycleColor(player, stats.optic);
+			} else {
+				OpticState.cycleReticle(player, stats.optic);
+			}
 		}
 		while (MAINTAIN.consumeClick()) {
 			if (!player.getCooldowns().isOnCooldown(gun) && (GunItem.condition(stack) < 1.0F || GunItem.jammed(stack))) {

@@ -37,6 +37,8 @@ public class StationMenu extends AbstractContainerMenu {
 	public final Station station;
 	public final List<StationRecipe> recipes;
 	private final ContainerLevelAccess access;
+	/** Jugador que usa la mesa (para PlayerGunModifiers.canCraft). */
+	private final Player owner;
 	private final SimpleContainer input = new SimpleContainer(INPUTS) {
 		@Override
 		public void setChanged() {
@@ -62,6 +64,7 @@ public class StationMenu extends AbstractContainerMenu {
 		this.station = station;
 		this.recipes = StationRecipes.forStation(station);
 		this.access = access;
+		this.owner = inv.player;
 		selected.set(-1);
 		for (int i = 0; i < INPUTS; i++) {
 			addSlot(new Slot(input, i, INPUT_X + (i % 3) * 18, INPUT_Y + (i / 3) * 18));
@@ -74,7 +77,7 @@ public class StationMenu extends AbstractContainerMenu {
 
 			@Override
 			public void onTake(Player p, ItemStack stack) {
-				craft(p);
+				craft(p, stack);
 				super.onTake(p, stack);
 			}
 		});
@@ -190,7 +193,8 @@ public class StationMenu extends AbstractContainerMenu {
 		}
 		if (!attachMode) {
 			StationRecipe r = selectedRecipe();
-			if (r != null && matches(r)) {
+			if (r != null && matches(r)
+				&& com.ceniza.gun.PlayerGunModifiers.allowsCraft(owner, ResourceLocation.parse(r.resultId()))) {
 				out = r.result();
 			}
 		}
@@ -328,7 +332,7 @@ public class StationMenu extends AbstractContainerMenu {
 	}
 
 	/** Gasta los ingredientes del resultado que se acaba de coger. */
-	private void craft(Player p) {
+	private void craft(Player p, ItemStack taken) {
 		if (attachMode) {
 			for (int i = 0; i < INPUTS; i++) {
 				input.removeItemNoUpdate(i);
@@ -342,6 +346,16 @@ public class StationMenu extends AbstractContainerMenu {
 		} else {
 			StationRecipe r = selectedRecipe();
 			if (r == null) return;
+			if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+				// Bonus de calidad (especialidades): unidades extra en recetas apilables.
+				float bonus = com.ceniza.gun.PlayerGunModifiers.qualityBonus(sp);
+				if (bonus > 0 && taken.isStackable()) {
+					float raw = taken.getCount() * bonus;
+					int extra = (int) raw + (sp.getRandom().nextFloat() < raw - (int) raw ? 1 : 0);
+					if (extra > 0) sp.getInventory().placeItemBackInInventory(taken.copyWithCount(extra));
+				}
+				com.ceniza.gun.GunEvents.CRAFT.invoker().onCraft(sp, station, taken.copy());
+			}
 			for (StationRecipe.Ingredient ing : r.ingredients()) {
 				int left = ing.count();
 				for (int i = 0; i < INPUTS && left > 0; i++) {

@@ -38,6 +38,11 @@ public final class ModComponents {
 		BuiltInRegistries.DATA_COMPONENT_TYPE, Ceniza.id("cocked"),
 		DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
 
+	/** Puntero láser encendido (sin componente = encendido). */
+	public static final DataComponentType<Boolean> LASER_ON = Registry.register(
+		BuiltInRegistries.DATA_COMPONENT_TYPE, Ceniza.id("laser_on"),
+		DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
 	private ModComponents() {
 	}
 
